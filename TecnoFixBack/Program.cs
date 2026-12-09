@@ -32,6 +32,8 @@ builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IEmailService, SendGridEmailService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IClientOrderService, ClientOrderService>();
+builder.Services.AddScoped<IOrderLogPdfService, OrderLogPdfService>();
+builder.Services.AddScoped<IOrderNotificationService, OrderNotificationService>();
 
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("Falta configurar Jwt:Key en appsettings.");

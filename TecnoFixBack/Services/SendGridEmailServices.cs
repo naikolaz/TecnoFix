@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using TecnoFixBack.DTOs;
 using TecnoFixBack.Interfaces;
 using SendGrid;
 using SendGrid.Helpers.Mail;
@@ -14,7 +15,7 @@ public class SendGridEmailService : IEmailService
         _config = config;
     }
 
-    public async Task SendEmailAsync(string recipient, string subject, string htmlMessage)
+    public async Task SendEmailAsync(string recipient, string subject, string htmlMessage, EmailAttachmentDto? attachment = null)
     {
         var apiKey = _config["SendGrid:ApiKey"];
         var client = new SendGridClient(apiKey);
@@ -25,6 +26,11 @@ public class SendGridEmailService : IEmailService
         string plainTextContent = Regex.Replace(htmlMessage, "<.*?>", string.Empty);
         
         var msg = MailHelper.CreateSingleEmail(from, to, subject, plainTextContent, htmlMessage);
+
+        if (attachment != null)
+        {
+            msg.AddAttachment(attachment.FileName, Convert.ToBase64String(attachment.Content), attachment.ContentType);
+        }
         
         var response = await client.SendEmailAsync(msg);
 
