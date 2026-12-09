@@ -13,5 +13,7 @@ public class OrderResponseDto
     public string? Accessories { get; set; }
     public string Status { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
+    public BudgetDto? Budget { get; set; }
+    public List<string> NextStatuses { get; set; } = new();
     public List<OrderLogDto> History { get; set; } = new();
 }

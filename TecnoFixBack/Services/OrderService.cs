@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using TecnoFixBack.Data;
 using TecnoFixBack.DTOs;
+using TecnoFixBack.Exceptions;
 using TecnoFixBack.Interfaces;
 using TecnoFixBack.Models;
 
@@ -9,6 +10,11 @@ namespace TecnoFixBack.Services;
 
 public class OrderService : IOrderService
 {
+    private const string OrderNotFoundMessage = "No se encontró la orden solicitada";
+    private const string CommentRequiredMessage = "Debe ingresar un comentario del avance";
+    private const string DeliveredOrderMessage = "Una orden en estado «Entregada» no puede modificarse";
+    private const string InvalidTransitionMessage = "Solo se permiten transiciones válidas: no se puede retroceder ni saltarse estados";
+
     private static readonly HashSet<string> ReservedCatalogValues = new(StringComparer.OrdinalIgnoreCase)
     {
         "otra",
@@ -20,15 +26,21 @@ public class OrderService : IOrderService
     private readonly IOrderRepository _orderRepository;
     private readonly IUserRepository _userRepository;
     private readonly TecnoFixContext _context;
+    private readonly IOrderNotificationService _orderNotificationService;
+    private readonly ILogger<OrderService> _logger;
 
     public OrderService(
         IOrderRepository orderRepository, 
         IUserRepository userRepository, 
-        TecnoFixContext context)
+        TecnoFixContext context,
+        IOrderNotificationService orderNotificationService,
+        ILogger<OrderService> logger)
     {
         _orderRepository = orderRepository;
         _userRepository = userRepository;
         _context = context;
+        _orderNotificationService = orderNotificationService;
+        _logger = logger;
     }
 
     public async Task<OrderResponseDto> CreateOrderAsync(CreateOrderDto dto, int createdByUserId)
@@ -164,6 +176,8 @@ public class OrderService : IOrderService
             Accessories = order.accessories,
             Status = order.status,
             CreatedAt = order.createdAt,
+            Budget = MapBudget(order),
+            NextStatuses = OrderStatusTransitions.GetTechnicianNextStatuses(order.status).ToList(),
             History = MapHistory(order)
         };
     }
@@ -171,19 +185,34 @@ public class OrderService : IOrderService
     private static List<OrderLogDto> MapHistory(Order order)
     {
         return order.history
-            .OrderBy(l => l.date)
-            .ThenBy(l => l.id)
+            .OrderByDescending(l => l.date)
+            .ThenByDescending(l => l.id)
             .Select(l => new OrderLogDto
             {
                 Id = l.id,
                 Action = l.action,
                 Date = l.date,
                 NewStatus = l.newStatus,
+                Comment = l.comment,
                 UserId = l.userId,
                 UserName = l.user?.name,
                 UserRole = l.user?.role?.name
             })
             .ToList();
+    }
+
+    private static BudgetDto? MapBudget(Order order)
+    {
+        if (order.laborCost is null || order.partsCost is null)
+            return null;
+
+        return new BudgetDto
+        {
+            Diagnosis = order.diagnosis ?? string.Empty,
+            LaborCost = order.laborCost.Value,
+            PartsCost = order.partsCost.Value,
+            TotalCost = order.laborCost.Value + order.partsCost.Value
+        };
     }
 
     public async Task<bool> StartDiagnosisAsync(int orderId, int technicianId)
@@ -246,6 +275,59 @@ public class OrderService : IOrderService
         // Re-read so the response includes the new log with its responsible user.
         var updatedOrder = await _orderRepository.GetByIdAsync(order.id) ?? order;
         return MapToDto(updatedOrder, updatedOrder.client ?? order.client);
+    }
+
+    public async Task<OrderStatusUpdateResultDto> UpdateStatusAsync(int orderId, UpdateOrderStatusDto dto, int technicianId)
+    {
+        var comment = dto.Comment?.Trim();
+        if (string.IsNullOrEmpty(comment))
+            throw new BusinessRuleException(CommentRequiredMessage);
+
+        var order = await _orderRepository.GetByIdAsync(orderId)
+            ?? throw new KeyNotFoundException(OrderNotFoundMessage);
+
+        if (order.status == OrderStatus.Delivered)
+            throw new BusinessRuleException(DeliveredOrderMessage);
+
+        var newStatus = dto.NewStatus?.Trim() ?? string.Empty;
+        if (!OrderStatusTransitions.GetTechnicianNextStatuses(order.status).Contains(newStatus))
+            throw new BusinessRuleException(InvalidTransitionMessage);
+
+        var statusLog = new OrderLog
+        {
+            action = $"Cambio de estado de «{order.status}» a «{newStatus}»",
+            newStatus = newStatus,
+            comment = comment,
+            userId = technicianId,
+            date = DateTime.UtcNow
+        };
+
+        var statusChanged = await _orderRepository.ChangeStatusAsync(order, newStatus, statusLog);
+        if (!statusChanged)
+            throw new BusinessRuleException(InvalidTransitionMessage);
+
+        var updatedOrder = await _orderRepository.GetByIdAsync(order.id) ?? order;
+        var emailSent = newStatus == OrderStatus.ReadyForPickup && await TrySendReadyForPickupEmailAsync(updatedOrder, comment);
+
+        return new OrderStatusUpdateResultDto
+        {
+            Order = MapToDto(updatedOrder, updatedOrder.client),
+            EmailSent = emailSent
+        };
+    }
+
+    private async Task<bool> TrySendReadyForPickupEmailAsync(Order order, string comment)
+    {
+        try
+        {
+            await _orderNotificationService.SendReadyForPickupAsync(order, comment);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "No se pudo enviar el correo de la orden {OrderId} lista para retiro", order.id);
+            return false;
+        }
     }
 
     

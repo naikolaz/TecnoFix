@@ -10,4 +10,5 @@ public interface IOrderService
     Task<IEnumerable<OrderResponseDto>> GetOrdersByClientIdAsync(int clientId);
     Task<bool> StartDiagnosisAsync(int orderId, int technicianId);
     Task<OrderResponseDto?> SaveDiagnosisAndBudgetAsync(int orderId, UpdateDiagnosisDto dto, int technicianId);
+    Task<OrderStatusUpdateResultDto> UpdateStatusAsync(int orderId, UpdateOrderStatusDto dto, int technicianId);
 }
