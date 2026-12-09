@@ -24,6 +24,8 @@ public class OrderLog
 
     public string? newStatus { get; set; }
 
+    public string? comment { get; set; }
+
     public int? userId { get; set; }
 
     [ForeignKey("userId")]

@@ -105,6 +105,7 @@ public class ClientOrderService : IClientOrderService
                 Action = l.action,
                 Date = l.date,
                 NewStatus = l.newStatus,
+                Comment = l.comment,
                 UserId = l.userId,
                 UserName = l.user?.name,
                 UserRole = l.user?.role?.name

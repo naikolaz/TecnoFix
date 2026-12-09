@@ -170,6 +170,9 @@ namespace TecnoFixBack.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("comment")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("date")
                         .HasColumnType("timestamp with time zone");
 
