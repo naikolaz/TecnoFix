@@ -29,3 +29,24 @@ export const BUDGET_MESSAGES = {
   rejectSuccess: 'Presupuesto rechazado. El equipo queda disponible para retiro sin reparar.',
   help: 'Al aprobar, la orden pasa a «En reparación». Al rechazar, pasa a «Rechazada» y el equipo queda disponible para retiro sin reparar. La decisión no se puede modificar.',
 } as const;
+
+export const ORDER_STATUSES = {
+  readyForPickup: 'Lista para retiro',
+  delivered: 'Entregada',
+} as const;
+
+export const COMMENT_MAX_LENGTH = 500;
+
+export const ORDER_STATUS_MESSAGES = {
+  noOrders: 'Aún no hay órdenes de reparación registradas.',
+  statusRequired: 'Debe seleccionar el nuevo estado',
+  commentRequired: 'Debe ingresar un comentario del avance',
+  commentMaxLength: 'El comentario del avance no puede superar los 500 caracteres',
+  commentHelp:
+    'El comentario queda registrado en la bitácora. El cliente lo verá en el seguimiento de su orden y en el PDF que recibe por correo.',
+  readOnly: 'Esta orden es solo de consulta. El técnico solo puede actualizar órdenes en estado «En reparación».',
+  delivered: 'Una orden en estado «Entregada» no puede modificarse',
+  confirmTitle: '¿Está seguro de actualizar el estado de la orden?',
+  emailFailed:
+    'El estado se actualizó, pero no se pudo enviar el correo al cliente. Comuníquese con el cliente por otro medio.',
+} as const;

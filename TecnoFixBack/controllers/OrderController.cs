@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using TecnoFixBack.DTOs;
+using TecnoFixBack.Exceptions;
 using TecnoFixBack.Interfaces;
 
 namespace TecnoFixBack.Controllers;
@@ -110,6 +111,28 @@ public class OrderController : ControllerBase
         catch (Exception ex)
         {
             return StatusCode(500, new { message = "Error interno al guardar el diagnóstico.", detail = ex.Message });
+        }
+    }
+
+    [HttpPut("{id:int}/status")]
+    [Authorize(Roles = "Técnico")]
+    public async Task<IActionResult> UpdateStatus(int id, [FromBody] UpdateOrderStatusDto dto)
+    {
+        if (!TryGetUserId(out int technicianId))
+            return Unauthorized(new { message = "Token inválido o sin ID de usuario." });
+
+        try
+        {
+            var result = await _orderService.UpdateStatusAsync(id, dto, technicianId);
+            return Ok(result);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+        catch (BusinessRuleException ex)
+        {
+            return BadRequest(new { message = ex.Message });
         }
     }
 

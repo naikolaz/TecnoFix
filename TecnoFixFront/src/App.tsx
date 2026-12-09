@@ -8,6 +8,7 @@ import RegistrarTecnicoPage from './pages/RegistrarTecnicoPage';
 import MyOrdersPage from './pages/MyOrdersPage'
 import { RegistrarOrdenPage } from './pages/RegistrarOrderPage';
 import { DiagnosticoOrderPage } from './pages/DiagnosticoOrderPage';
+import UpdateOrderStatusPage from './pages/UpdateOrderStatusPage'
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
       <Route element={<RutaProtegida rolesPermitidos={['Técnico']} />}>
         <Route element={<Layout />}>
           <Route path="/ordenes/diagnostico" element={<DiagnosticoOrderPage />} />
+          <Route path="/ordenes/estado" element={<UpdateOrderStatusPage />} />
         </Route>
       </Route>
 
