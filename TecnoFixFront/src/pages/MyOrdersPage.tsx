@@ -6,6 +6,7 @@ import { approveBudget, getMyOrders, rejectBudget } from '../services/clientOrde
 import { showConfirmationDialog } from '../utils/dialogo'
 import { getErrorMessage } from '../utils/errores'
 import { formatCurrency, formatDateTime } from '../utils/format'
+import OrderStatusBadge from '../components/OrderStatusBadge'
 import './MyOrdersPage.css'
 
 type BudgetDecision = 'approve' | 'reject'
@@ -153,9 +154,7 @@ function MyOrdersPage() {
                 >
                   <span className="order-item__header">
                     <strong>Orden N.º {order.id}</strong>
-                    <span className={`order-status ${order.canDecideBudget ? 'order-status--pending' : ''}`}>
-                      {order.status}
-                    </span>
+                    <OrderStatusBadge status={order.status} />
                   </span>
                   <span className="order-item__device">{getDeviceName(order)}</span>
                   <span className="order-item__issue">{order.issueDescription}</span>
@@ -169,9 +168,7 @@ function MyOrdersPage() {
             <article className="order-detail" aria-live="polite" ref={detailRef}>
               <header className="order-detail__header">
                 <h2>Orden N.º {selectedOrder.id}</h2>
-                <span className={`order-status ${selectedOrder.canDecideBudget ? 'order-status--pending' : ''}`}>
-                  {selectedOrder.status}
-                </span>
+                <OrderStatusBadge status={selectedOrder.status} />
               </header>
 
               <dl className="order-detail__data">

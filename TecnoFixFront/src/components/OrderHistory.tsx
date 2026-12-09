@@ -1,5 +1,6 @@
 import type { OrderHistoryEntry } from '../interfaces/OrderHistory'
 import { formatDateTime } from '../utils/format'
+import OrderStatusBadge from './OrderStatusBadge'
 import './OrderHistory.css'
 
 interface OrderHistoryProps {
@@ -19,7 +20,7 @@ function OrderHistory({ entries }: OrderHistoryProps) {
             <time className="order-history__date" dateTime={entry.date}>
               {formatDateTime(entry.date)}
             </time>
-            {entry.newStatus && <span className="order-history__status">{entry.newStatus}</span>}
+            {entry.newStatus && <OrderStatusBadge status={entry.newStatus} />}
           </div>
           <p className="order-history__action">{entry.action}</p>
           {entry.comment && (

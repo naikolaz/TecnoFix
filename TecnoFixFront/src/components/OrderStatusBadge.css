@@ -1,0 +1,41 @@
+.status-badge {
+  flex-shrink: 0;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status-badge--received {
+  background: #427aa1;
+}
+
+.status-badge--in-diagnosis {
+  background: #6d28d9;
+}
+
+.status-badge--budgeted {
+  background: #b45309;
+}
+
+.status-badge--in-repair {
+  background: #0f766e;
+}
+
+.status-badge--ready-for-pickup {
+  background: #15803d;
+}
+
+.status-badge--delivered {
+  background: #475569;
+}
+
+.status-badge--rejected {
+  background: #c0392b;
+}
+
+.status-badge--unknown {
+  background: #52606d;
+}
