@@ -83,24 +83,6 @@
   font-size: 0.82rem;
 }
 
-.order-status {
-  flex-shrink: 0;
-  background: var(--color-fondo);
-  color: var(--color-primario);
-  border: 1px solid var(--color-borde);
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 2px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.order-status--pending {
-  background: var(--color-primario);
-  border-color: var(--color-primario);
-  color: #ffffff;
-}
-
 .order-detail {
   scroll-margin-top: 12px;
   background: var(--color-superficie);

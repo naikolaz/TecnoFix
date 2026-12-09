@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import ErrorMessage from '../components/MensajeError'
 import OrderAlert from '../components/OrderAlert'
 import OrderHistory from '../components/OrderHistory'
+import OrderStatusBadge from '../components/OrderStatusBadge'
 import Tooltip from '../components/Tooltip'
 import { COMMENT_MAX_LENGTH, ORDER_STATUSES, ORDER_STATUS_MESSAGES } from '../config/constantes'
 import type { OrderResponseDto } from '../interfaces/Order'
@@ -171,7 +172,7 @@ function UpdateOrderStatusPage() {
                 >
                   <span className="order-item__header">
                     <strong>Orden N.º {order.id}</strong>
-                    <span className="order-status">{order.status}</span>
+                    <OrderStatusBadge status={order.status} />
                   </span>
                   <span className="order-item__device">{getDeviceName(order)}</span>
                   <span className="order-item__client">Cliente: {order.clientName}</span>
@@ -188,7 +189,7 @@ function UpdateOrderStatusPage() {
             <article className="order-detail" aria-live="polite" ref={detailRef}>
               <header className="order-detail__header">
                 <h2>Orden N.º {selectedOrder.id}</h2>
-                <span className="order-status">{selectedOrder.status}</span>
+                <OrderStatusBadge status={selectedOrder.status} />
               </header>
 
               <dl className="order-detail__data">
