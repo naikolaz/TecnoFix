@@ -1,5 +1,10 @@
 import api from '../config/api';
-import type { CreateOrderDto, OrderResponseDto } from '../interfaces/Order';
+import type {
+  CreateOrderDto,
+  OrderResponseDto,
+  OrderStatusUpdateResult,
+  UpdateOrderStatusDto,
+} from '../interfaces/Order';
 
 export const createOrder = async (dto: CreateOrderDto): Promise<OrderResponseDto> => {
   const { data } = await api.post<OrderResponseDto>('/Order', dto);
@@ -49,4 +54,12 @@ export const startDiagnosis = async (id: number): Promise<void> => {
 export const saveDiagnosisAndBudget = async (id: number, data: UpdateDiagnosisDto) => {
   const response = await api.put(`/Order/${id}/diagnosis`, data);
   return response.data;
+};
+
+export const updateOrderStatus = async (
+  id: number,
+  dto: UpdateOrderStatusDto,
+): Promise<OrderStatusUpdateResult> => {
+  const { data } = await api.put<OrderStatusUpdateResult>(`/Order/${id}/status`, dto);
+  return data;
 };

@@ -48,6 +48,11 @@
   margin: 0 0 4px;
 }
 
+.order-history__comment {
+  margin: 0 0 4px;
+  white-space: pre-line;
+}
+
 .order-history__actor {
   margin: 0;
   color: var(--color-texto-suave);

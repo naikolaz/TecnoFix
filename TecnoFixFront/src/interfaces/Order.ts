@@ -1,3 +1,4 @@
+import type { Budget } from './ClientOrder';
 import type { OrderHistoryEntry } from './OrderHistory';
 
 export interface Brand {
@@ -34,5 +35,17 @@ export interface OrderResponseDto {
   accessories?: string;
   status: string;
   createdAt: string;
+  budget: Budget | null;
+  nextStatuses: string[];
   history: OrderHistoryEntry[];
+}
+
+export interface UpdateOrderStatusDto {
+  newStatus: string;
+  comment: string;
+}
+
+export interface OrderStatusUpdateResult {
+  order: OrderResponseDto;
+  emailSent: boolean;
 }

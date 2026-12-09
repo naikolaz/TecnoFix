@@ -22,6 +22,11 @@ function OrderHistory({ entries }: OrderHistoryProps) {
             {entry.newStatus && <span className="order-history__status">{entry.newStatus}</span>}
           </div>
           <p className="order-history__action">{entry.action}</p>
+          {entry.comment && (
+            <p className="order-history__comment">
+              <strong>Comentario:</strong> {entry.comment}
+            </p>
+          )}
           <p className="order-history__actor">
             Responsable:{' '}
             {entry.userName ? (

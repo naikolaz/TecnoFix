@@ -1,0 +1,114 @@
+.status-update h1 {
+  color: var(--color-primario);
+  margin: 0 0 4px;
+}
+
+.status-update > .texto-suave {
+  margin: 0 0 20px;
+}
+
+.status-update__empty {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 18px;
+  color: var(--color-texto-suave);
+}
+
+.status-update__layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.status-update__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-item__client {
+  color: var(--color-texto-suave);
+  font-size: 0.92rem;
+}
+
+.order-item__updatable {
+  color: var(--color-primario);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.status-update__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--color-borde);
+  padding-top: 18px;
+}
+
+.status-update__section h3 {
+  margin: 0;
+  color: var(--color-primario);
+}
+
+.status-update__budget,
+.status-update__read-only {
+  margin: 0;
+}
+
+.status-update__read-only {
+  color: var(--color-texto-suave);
+}
+
+.status-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-form > .texto-suave {
+  margin: 0;
+}
+
+.status-form__control {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--color-texto);
+  transition: border-color 0.15s ease;
+}
+
+textarea.status-form__control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.status-form__control:focus {
+  outline: none;
+  border-color: var(--color-secundario);
+}
+
+.status-form__control--error,
+.status-form__control--error:focus {
+  border-color: var(--color-error);
+}
+
+.status-form__counter {
+  align-self: flex-end;
+  color: var(--color-texto-suave);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 800px) {
+  .status-update__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
