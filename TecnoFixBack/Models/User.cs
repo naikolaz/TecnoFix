@@ -8,8 +8,6 @@ public class User{
     public string? RUT { get; set; } // Solo clientes; null para administrador y técnicos
     public string? telephoneNumber { get; set; } // Solo clientes
     public string? specialization { get; set; } // Solo técnicos
-    
-    public DateTime CreateOnly { get; set; } = DateTime.UtcNow;
 
     // Relaciones de clases
     public int idRole { get; set; }

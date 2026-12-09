@@ -235,9 +235,6 @@ namespace TecnoFixBack.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
                     NpgsqlPropertyBuilderExtensions.HasIdentityOptions(b.Property<int>("ID"), 2L, null, null, null, null, null);
 
-                    b.Property<DateTime>("CreateOnly")
-                        .HasColumnType("timestamp with time zone");
-
                     b.Property<string>("RUT")
                         .HasColumnType("text");
 
@@ -278,7 +275,6 @@ namespace TecnoFixBack.Migrations
                         new
                         {
                             ID = 1,
-                            CreateOnly = new DateTime(2026, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             email = "admin@tecnofix.cl",
                             idRole = 1,
                             name = "Administrador TecnoFix",
