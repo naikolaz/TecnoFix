@@ -40,7 +40,6 @@ public class TecnoFixContext : DbContext
                 name = "Administrador TecnoFix",
                 email = "admin@tecnofix.cl",
                 password = "$2a$11$p1aaLoFneaW8kzCJCPJDJe5qJlJm19DomNZtN4U7J2jm8YvlMW3p.",
-                CreateOnly = new DateTime(2026, 9, 1, 0, 0, 0, DateTimeKind.Utc),
                 idRole = 1
             }
         );
