@@ -5,7 +5,7 @@ import type { ClientOrder } from '../interfaces/ClientOrder'
 import { approveBudget, getMyOrders, rejectBudget } from '../services/clientOrderService'
 import { showConfirmationDialog } from '../utils/dialogo'
 import { getErrorMessage } from '../utils/errores'
-import { formatCurrency, formatDate } from '../utils/format'
+import { formatCurrency, formatDateTime } from '../utils/format'
 import './MyOrdersPage.css'
 
 type BudgetDecision = 'approve' | 'reject'
@@ -159,7 +159,7 @@ function MyOrdersPage() {
                   </span>
                   <span className="order-item__device">{getDeviceName(order)}</span>
                   <span className="order-item__issue">{order.issueDescription}</span>
-                  <span className="order-item__date">Ingresada el {formatDate(order.createdAt)}</span>
+                  <span className="order-item__date">Ingresada el {formatDateTime(order.createdAt)}</span>
                 </button>
               </li>
             ))}
@@ -197,7 +197,7 @@ function MyOrdersPage() {
                 )}
                 <div>
                   <dt>Fecha de ingreso</dt>
-                  <dd>{formatDate(selectedOrder.createdAt)}</dd>
+                  <dd>{formatDateTime(selectedOrder.createdAt)}</dd>
                 </div>
               </dl>
 
