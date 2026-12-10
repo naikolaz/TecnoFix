@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import FormField from '../components/CampoFormulario'
 import ErrorMessage from '../components/MensajeError'
 import OrderAlert from '../components/OrderAlert'
 import OrderHistory from '../components/OrderHistory'
@@ -31,10 +32,12 @@ const NAME_REGEX = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]+$/
 
 const getDeviceName = (order: OrderResponseDto): string => `${order.deviceType} · ${order.brandAndModel}`
 
+const isDeliverable = (order: OrderResponseDto): boolean => DELIVERABLE_STATUSES.includes(order.status)
+
 // Pide todas las órdenes al backend y deja solo las que se pueden entregar
 const loadDeliverableOrders = async (): Promise<OrderResponseDto[]> => {
   const allOrders = await getAllOrders()
-  return allOrders.filter((order) => DELIVERABLE_STATUSES.includes(order.status))
+  return allOrders.filter(isDeliverable)
 }
 
 // Validaciones de la tarjeta ORD-006
@@ -105,6 +108,8 @@ function RegisterDeliveryPage() {
   }
 
   const handleSelectOrder = (orderId: number) => {
+    // La orden recién entregada se mantiene visible hasta que se elige otra; ahí sale del listado
+    setOrders((current) => current.filter(isDeliverable))
     setSelectedOrderId(orderId)
     resetForm()
     clearMessages()
@@ -140,10 +145,13 @@ function RegisterDeliveryPage() {
         observations: observations.trim() || undefined,
       })
 
-      // La orden ya está «Entregada», así que sale del listado y se selecciona la siguiente
-      const remainingOrders = orders.filter((order) => order.id !== deliveredOrder.id)
-      setOrders(remainingOrders)
-      setSelectedOrderId(remainingOrders[0]?.id ?? null)
+      // La orden queda seleccionada, ya «Entregada», para mostrar el mensaje y la bitácora actualizada.
+      // Se oculta el formulario y sale del listado al elegir otra orden
+      setOrders((current) =>
+        current
+          .filter((order) => isDeliverable(order) || order.id === deliveredOrder.id)
+          .map((order) => (order.id === deliveredOrder.id ? deliveredOrder : order)),
+      )
       resetForm()
       setSuccessMessage(
         `Entrega registrada. La orden N.º ${deliveredOrder.id} pasó a «${deliveredOrder.status}» y el equipo lo retiró ${trimmedName}.`,
@@ -151,13 +159,11 @@ function RegisterDeliveryPage() {
     } catch (error) {
       setSaveError(getErrorMessage(error))
 
-      // Si otro usuario ya entregó la orden, se recarga el listado para no mostrar datos viejos
-      const refreshedOrders = await loadDeliverableOrders().catch(() => null)
+      // Si otro usuario ya entregó la orden, se recargan los datos para no mostrar información vieja.
+      // La orden seleccionada se mantiene en el listado para que el error se vea en su cuadro
+      const refreshedOrders = await getAllOrders().catch(() => null)
       if (refreshedOrders) {
-        setOrders(refreshedOrders)
-        setSelectedOrderId((currentId) =>
-          refreshedOrders.some((order) => order.id === currentId) ? currentId : (refreshedOrders[0]?.id ?? null),
-        )
+        setOrders(refreshedOrders.filter((order) => isDeliverable(order) || order.id === selectedOrder.id))
       }
     } finally {
       setIsSaving(false)
@@ -181,10 +187,7 @@ function RegisterDeliveryPage() {
         «Rechazada».
       </p>
 
-      {/* Los mensajes van arriba del listado para que se vean aunque la orden salga de la lista */}
       <OrderAlert type="error" message={loadError} />
-      <OrderAlert type="error" message={saveError} />
-      <OrderAlert type="success" message={successMessage} />
 
       {!loadError && orders.length === 0 && <p className="status-update__empty">{DELIVERY_MESSAGES.noOrders}</p>}
 
@@ -273,56 +276,56 @@ function RegisterDeliveryPage() {
               <div className="status-update__section">
                 <h3>Registrar entrega</h3>
 
-                <form className="status-form" onSubmit={handleSubmit} noValidate>
-                  <p className="texto-suave">Los campos con (*) son obligatorios.</p>
+                {isDeliverable(selectedOrder) && (
+                  <form className="status-form" onSubmit={handleSubmit} noValidate>
+                    <p className="texto-suave">Los campos con (*) son obligatorios.</p>
 
-                  <div className="campo">
-                    <div className="campo__encabezado">
-                      <label htmlFor="picked-up-by">Nombre de quien retira el equipo *</label>
-                      <Tooltip texto={DELIVERY_MESSAGES.pickedUpByHelp} />
-                    </div>
-                    <input
+                    {/* CampoFormulario es el componente común del proyecto: dibuja el recuadro y el error */}
+                    <FormField
                       id="picked-up-by"
                       type="text"
+                      label="Nombre de quien retira el equipo *"
+                      helpText={DELIVERY_MESSAGES.pickedUpByHelp}
+                      error={fieldErrors.pickedUpBy}
                       autoComplete="off"
-                      className={`status-form__control ${fieldErrors.pickedUpBy ? 'status-form__control--error' : ''}`}
                       maxLength={PICKED_UP_BY_MAX_LENGTH}
                       value={pickedUpBy}
                       onChange={(event) => setPickedUpBy(event.target.value)}
-                      aria-invalid={Boolean(fieldErrors.pickedUpBy)}
-                      aria-describedby={fieldErrors.pickedUpBy ? 'picked-up-by-error' : undefined}
                     />
-                    <ErrorMessage id="picked-up-by-error" message={fieldErrors.pickedUpBy} />
-                  </div>
 
-                  <div className="campo">
-                    <div className="campo__encabezado">
-                      <label htmlFor="delivery-observations">Observaciones</label>
-                      <Tooltip texto={DELIVERY_MESSAGES.observationsHelp} />
+                    <div className="campo">
+                      <div className="campo__encabezado">
+                        <label htmlFor="delivery-observations">Observaciones</label>
+                        <Tooltip texto={DELIVERY_MESSAGES.observationsHelp} />
+                      </div>
+                      <textarea
+                        id="delivery-observations"
+                        className={`status-form__control ${fieldErrors.observations ? 'status-form__control--error' : ''}`}
+                        rows={4}
+                        maxLength={OBSERVATIONS_MAX_LENGTH}
+                        placeholder="Por ejemplo: retira su hermano con autorización del cliente."
+                        value={observations}
+                        onChange={(event) => setObservations(event.target.value)}
+                        aria-invalid={Boolean(fieldErrors.observations)}
+                        aria-describedby={fieldErrors.observations ? 'delivery-observations-error' : undefined}
+                      />
+                      <span className="status-form__counter">
+                        {observations.length}/{OBSERVATIONS_MAX_LENGTH}
+                      </span>
+                      <ErrorMessage id="delivery-observations-error" message={fieldErrors.observations} />
                     </div>
-                    <textarea
-                      id="delivery-observations"
-                      className={`status-form__control ${fieldErrors.observations ? 'status-form__control--error' : ''}`}
-                      rows={4}
-                      maxLength={OBSERVATIONS_MAX_LENGTH}
-                      placeholder="Por ejemplo: retira su hermano con autorización del cliente."
-                      value={observations}
-                      onChange={(event) => setObservations(event.target.value)}
-                      aria-invalid={Boolean(fieldErrors.observations)}
-                      aria-describedby={fieldErrors.observations ? 'delivery-observations-error' : undefined}
-                    />
-                    <span className="status-form__counter">
-                      {observations.length}/{OBSERVATIONS_MAX_LENGTH}
-                    </span>
-                    <ErrorMessage id="delivery-observations-error" message={fieldErrors.observations} />
-                  </div>
 
-                  <div className="order-detail__actions">
-                    <button type="submit" className="boton boton--primario" disabled={isSaving}>
-                      {isSaving ? 'Registrando…' : 'Registrar entrega'}
-                    </button>
-                  </div>
-                </form>
+                    <div className="order-detail__actions">
+                      <button type="submit" className="boton boton--primario" disabled={isSaving}>
+                        {isSaving ? 'Registrando…' : 'Registrar entrega'}
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                {/* Igual que en ORD-004: el resultado se muestra dentro del cuadro de la orden */}
+                <OrderAlert type="error" message={saveError} />
+                <OrderAlert type="success" message={successMessage} />
               </div>
 
               <div className="status-update__section">
