@@ -155,7 +155,7 @@ export default function RegistroCliente() {
           )}
 
           <Field
-            label="Nombre completo"
+            label="Nombre completo *"
             id="nombreCompleto"
             name="nombreCompleto"
             type="text"
@@ -168,7 +168,7 @@ export default function RegistroCliente() {
           />
 
           <Field
-            label="Correo electrónico"
+            label="Correo electrónico *"
             id="email"
             name="email"
             type="email"
@@ -180,7 +180,7 @@ export default function RegistroCliente() {
           />
 
           <Field
-            label="RUT"
+            label="RUT *"
             id="rut"
             name="rut"
             type="text"
@@ -193,7 +193,7 @@ export default function RegistroCliente() {
           />
 
           <Field
-            label="Teléfono"
+            label="Teléfono *"
             id="telefono"
             name="telefono"
             type="text"

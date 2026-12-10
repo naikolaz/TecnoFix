@@ -75,7 +75,7 @@ function LoginPage() {
 
           <CampoFormulario
             id="email"
-            etiqueta="Correo electrónico"
+            etiqueta="Correo electrónico *"
             type="email"
             autoComplete="email"
             placeholder="usuario@correo.cl"
@@ -87,7 +87,7 @@ function LoginPage() {
 
           <CampoFormulario
             id="password"
-            etiqueta="Contraseña"
+            etiqueta="Contraseña *"
             type={showPassword ? 'text' : 'password'}
             autoComplete="current-password"
             placeholder="••••••••"

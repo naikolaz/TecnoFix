@@ -70,9 +70,22 @@ export default function DiagnosticoOrderForm() {
   const handleStartDiagnosis = async () => {
     if (!selectedOrder) return;
 
+    const changingStatus = selectedOrder.order.status === 'Recibida';
+
+    if (changingStatus) {
+      const isConfirmed = await showConfirmationDialog({
+        title: '¿Abrir orden para diagnóstico?',
+        message: 'Al abrir la orden, su estado cambiará a «En diagnóstico». ¿Desea continuar?',
+        confirmButtonText: 'Sí, abrir orden',
+        cancelButtonText: 'Cancelar'
+      });
+
+      if (!isConfirmed) return;
+    }
+
     try {
       setIsLoading(true);
-      if (selectedOrder.order.status === 'Recibida') {
+      if (changingStatus) {
         await startDiagnosis(selectedOrder.value);
       }
       setIsDiagnosing(true);
