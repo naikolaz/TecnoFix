@@ -9,6 +9,7 @@ import MyOrdersPage from './pages/MyOrdersPage'
 import { RegistrarOrdenPage } from './pages/RegistrarOrderPage';
 import { DiagnosticoOrderPage } from './pages/DiagnosticoOrderPage';
 import UpdateOrderStatusPage from './pages/UpdateOrderStatusPage'
+import RegisterDeliveryPage from './pages/RegisterDeliveryPage'
 
 function App() {
   return (
@@ -28,6 +29,8 @@ function App() {
       <Route element={<RutaProtegida rolesPermitidos={['Administrador', 'Técnico']} />}>
         <Route element={<Layout />}>
           <Route path="/ordenes/nueva" element={<RegistrarOrdenPage />} />
+          {/* ORD-006: Administrador y Técnico pueden registrar la entrega */}
+          <Route path="/ordenes/entrega" element={<RegisterDeliveryPage />} />
         </Route>
       </Route>
 

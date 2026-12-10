@@ -14,6 +14,15 @@ public class OrderService : IOrderService
     private const string CommentRequiredMessage = "Debe ingresar un comentario del avance";
     private const string DeliveredOrderMessage = "Una orden en estado «Entregada» no puede modificarse";
     private const string InvalidTransitionMessage = "Solo se permiten transiciones válidas: no se puede retroceder ni saltarse estados";
+    private const string NotReadyForPickupMessage = "El equipo aún no está listo para retiro";
+    private const string PickedUpByRequiredMessage = "Debe completar el campo Nombre de quien retira";
+
+    // ORD-006: estados desde los que se puede entregar un equipo
+    private static readonly HashSet<string> DeliverableStatuses = new()
+    {
+        OrderStatus.ReadyForPickup,
+        OrderStatus.Rejected
+    };
 
     private static readonly HashSet<string> ReservedCatalogValues = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -314,6 +323,45 @@ public class OrderService : IOrderService
             Order = MapToDto(updatedOrder, updatedOrder.client),
             EmailSent = emailSent
         };
+    }
+
+    // ORD-006: registra la entrega del equipo al cliente.
+    // Lo llama OrderController.RegisterDelivery (PUT api/Order/{id}/delivery).
+    public async Task<OrderResponseDto> RegisterDeliveryAsync(int orderId, RegisterDeliveryDto dto, int userId)
+    {
+        // Se vuelve a validar en caso que el nombre llegue solo con espacios
+        var pickedUpBy = dto.PickedUpBy?.Trim();
+        if (string.IsNullOrEmpty(pickedUpBy))
+            throw new BusinessRuleException(PickedUpByRequiredMessage);
+
+        var order = await _orderRepository.GetByIdAsync(orderId)
+            ?? throw new KeyNotFoundException(OrderNotFoundMessage);
+
+        // Solo se entregan equipos "Lista para retiro" o "Rechazada"
+        if (!DeliverableStatuses.Contains(order.status))
+            throw new BusinessRuleException(NotReadyForPickupMessage);
+
+        // Si vienen vacias se guardan como Null
+        var observations = string.IsNullOrWhiteSpace(dto.Observations) ? null : dto.Observations.Trim();
+
+        // La entrega queda en la bitácora como todo cambio de estado: fecha y hora, responsable, nombre de quien retira y observaciones
+        var deliveryLog = new OrderLog
+        {
+            action = $"Entrega del equipo a «{pickedUpBy}»",
+            newStatus = OrderStatus.Delivered,
+            comment = observations,
+            userId = userId,
+            date = DateTime.UtcNow
+        };
+
+        // ChangeStatusAsync solo cambia el estado si nadie lo cambió antes, así dos usuarios no pueden registrar la misma entrega dos veces
+        var statusChanged = await _orderRepository.ChangeStatusAsync(order, OrderStatus.Delivered, deliveryLog);
+        if (!statusChanged)
+            throw new BusinessRuleException(NotReadyForPickupMessage);
+
+        // Se vuelve a leer la orden para que la respuesta traiga la nueva entrada de la bitácora con su responsable
+        var updatedOrder = await _orderRepository.GetByIdAsync(order.id) ?? order;
+        return MapToDto(updatedOrder, updatedOrder.client);
     }
 
     private async Task<bool> TrySendReadyForPickupEmailAsync(Order order, string comment)
