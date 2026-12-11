@@ -27,7 +27,6 @@ interface FieldErrors {
 
 const SINGLE_COLUMN_QUERY = '(max-width: 800px)'
 
-//Solo letras, tildes, ñ y espacios
 const NAME_REGEX = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]+$/
 
 const getDeviceName = (order: OrderResponseDto): string => `${order.deviceType} · ${order.brandAndModel}`
@@ -145,8 +144,6 @@ function RegisterDeliveryPage() {
         observations: observations.trim() || undefined,
       })
 
-      // La orden queda seleccionada, ya «Entregada», para mostrar el mensaje y la bitácora actualizada.
-      // Se oculta el formulario y sale del listado al elegir otra orden
       setOrders((current) =>
         current
           .filter((order) => isDeliverable(order) || order.id === deliveredOrder.id)
@@ -159,8 +156,6 @@ function RegisterDeliveryPage() {
     } catch (error) {
       setSaveError(getErrorMessage(error))
 
-      // Si otro usuario ya entregó la orden, se recargan los datos para no mostrar información vieja.
-      // La orden seleccionada se mantiene en el listado para que el error se vea en su cuadro
       const refreshedOrders = await getAllOrders().catch(() => null)
       if (refreshedOrders) {
         setOrders(refreshedOrders.filter((order) => isDeliverable(order) || order.id === selectedOrder.id))
@@ -248,7 +243,6 @@ function RegisterDeliveryPage() {
                   <dt>Falla reportada</dt>
                   <dd>{selectedOrder.issueDescription}</dd>
                 </div>
-                {/* Se muestran los accesorios para que el técnico los devuelva junto al equipo */}
                 {selectedOrder.accessories && (
                   <div>
                     <dt>Accesorios entregados</dt>
@@ -279,8 +273,6 @@ function RegisterDeliveryPage() {
                 {isDeliverable(selectedOrder) && (
                   <form className="status-form" onSubmit={handleSubmit} noValidate>
                     <p className="texto-suave">Los campos con (*) son obligatorios.</p>
-
-                    {/* CampoFormulario es el componente común del proyecto: dibuja el recuadro y el error */}
                     <FormField
                       id="picked-up-by"
                       type="text"
@@ -322,8 +314,6 @@ function RegisterDeliveryPage() {
                     </div>
                   </form>
                 )}
-
-                {/* Igual que en ORD-004: el resultado se muestra dentro del cuadro de la orden */}
                 <OrderAlert type="error" message={saveError} />
                 <OrderAlert type="success" message={successMessage} />
               </div>

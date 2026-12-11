@@ -29,7 +29,6 @@ function App() {
       <Route element={<RutaProtegida rolesPermitidos={['Administrador', 'Técnico']} />}>
         <Route element={<Layout />}>
           <Route path="/ordenes/nueva" element={<RegistrarOrdenPage />} />
-          {/* ORD-006: Administrador y Técnico pueden registrar la entrega */}
           <Route path="/ordenes/entrega" element={<RegisterDeliveryPage />} />
         </Route>
       </Route>

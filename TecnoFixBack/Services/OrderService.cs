@@ -324,9 +324,7 @@ public class OrderService : IOrderService
             EmailSent = emailSent
         };
     }
-
-    // ORD-006: registra la entrega del equipo al cliente.
-    // Lo llama OrderController.RegisterDelivery (PUT api/Order/{id}/delivery).
+    
     public async Task<OrderResponseDto> RegisterDeliveryAsync(int orderId, RegisterDeliveryDto dto, int userId)
     {
         // Se vuelve a validar en caso que el nombre llegue solo con espacios
@@ -341,10 +339,9 @@ public class OrderService : IOrderService
         if (!DeliverableStatuses.Contains(order.status))
             throw new BusinessRuleException(NotReadyForPickupMessage);
 
-        // Si vienen vacias se guardan como Null
         var observations = string.IsNullOrWhiteSpace(dto.Observations) ? null : dto.Observations.Trim();
 
-        // La entrega queda en la bitácora como todo cambio de estado: fecha y hora, responsable, nombre de quien retira y observaciones
+        // La entrega queda en la bitácora con fecha y hora, responsable, nombre de quien retira y observaciones
         var deliveryLog = new OrderLog
         {
             action = $"Entrega del equipo a «{pickedUpBy}»",
@@ -354,7 +351,6 @@ public class OrderService : IOrderService
             date = DateTime.UtcNow
         };
 
-        // ChangeStatusAsync solo cambia el estado si nadie lo cambió antes, así dos usuarios no pueden registrar la misma entrega dos veces
         var statusChanged = await _orderRepository.ChangeStatusAsync(order, OrderStatus.Delivered, deliveryLog);
         if (!statusChanged)
             throw new BusinessRuleException(NotReadyForPickupMessage);

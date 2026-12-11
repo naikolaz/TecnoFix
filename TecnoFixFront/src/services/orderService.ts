@@ -65,7 +65,7 @@ export const updateOrderStatus = async (
   return data;
 };
 
-// ORD-006: registra la entrega del equipo (PUT api/Order/{id}/delivery) y devuelve la orden ya «Entregada»
+// Registra la entrega del equipo y devuelve la orden ya «Entregada»
 export const registerDelivery = async (id: number, dto: RegisterDeliveryDto): Promise<OrderResponseDto> => {
   const { data } = await api.put<OrderResponseDto>(`/Order/${id}/delivery`, dto);
   return data;
