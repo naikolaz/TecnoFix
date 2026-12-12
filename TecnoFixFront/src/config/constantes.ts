@@ -50,3 +50,24 @@ export const ORDER_STATUS_MESSAGES = {
   emailFailed:
     'El estado se actualizó, pero no se pudo enviar el correo al cliente. Comuníquese con el cliente por otro medio.',
 } as const;
+
+export const REJECTED_STATUS = 'Rechazada';
+
+export const DELIVERABLE_STATUSES: readonly string[] = [ORDER_STATUSES.readyForPickup, REJECTED_STATUS];
+
+export const PICKED_UP_BY_MAX_LENGTH = 100;
+export const OBSERVATIONS_MAX_LENGTH = 500;
+
+export const DELIVERY_MESSAGES = {
+  noOrders: 'No hay equipos listos para retiro.',
+  pickedUpByRequired: 'Debe completar el campo Nombre de quien retira',
+  pickedUpByInvalid: 'El nombre solo puede contener letras y espacios',
+  pickedUpByMaxLength: 'El campo Nombre de quien retira no puede superar los 100 caracteres',
+  observationsMaxLength: 'Las observaciones no pueden superar los 500 caracteres',
+  pickedUpByHelp:
+    'Ingrese el nombre de la persona que retira el equipo. Si no es el cliente, déjelo anotado en las observaciones.',
+  observationsHelp:
+    'Campo opcional. Por ejemplo, si retira otra persona en nombre del cliente. Queda registrado en la bitácora y el cliente lo verá en el seguimiento de su orden.',
+  rejectedNotice: 'El cliente rechazó el presupuesto: el equipo se entrega sin reparar.',
+  confirmTitle: '¿Está seguro de registrar la entrega del equipo?',
+} as const;
