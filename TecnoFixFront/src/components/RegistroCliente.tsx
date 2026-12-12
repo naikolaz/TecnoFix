@@ -140,7 +140,7 @@ export default function RegistroCliente() {
       <div style={styles.panelRight}>
         <div style={styles.card}>
           <h2 style={styles.cardTitle}>Registro de cliente</h2>
-          <p style={styles.cardSub}>Completa los datos para crear tu cuenta.</p>
+          <p style={styles.cardSub}>Complete los datos para crear su cuenta. Los campos con (*) son obligatorios.</p>
 
           {error && (
             <div style={{ ...styles.alert, ...styles.alertError }}>

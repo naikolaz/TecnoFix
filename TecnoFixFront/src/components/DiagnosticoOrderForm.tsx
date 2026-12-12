@@ -179,6 +179,9 @@ export default function DiagnosticoOrderForm() {
       <div style={{ padding: '32px 36px' }}>
         {/* Título en azul */}
         <h2 style={{ color: 'var(--color-primario, #064789)', margin: '0 0 8px 0', fontSize: '1.6rem' }}>Registrar Diagnóstico y Presupuesto</h2>
+        <p style={{ color: 'var(--color-texto-suave, #666)', marginBottom: '24px' }}>
+          Seleccione una orden y registre el diagnóstico técnico y su presupuesto. Los campos con (*) son obligatorios.
+        </p>
         
         {!isDiagnosing ? (
           <div style={{ marginBottom: '20px', marginTop: '16px' }}>
