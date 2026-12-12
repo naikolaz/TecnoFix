@@ -71,7 +71,7 @@ function LoginPage() {
       <section className="login__panel">
         <form className="login__tarjeta" onSubmit={handleSubmit} noValidate>
           <h2>Iniciar sesión</h2>
-          <p className="login__subtitulo">Ingrese con su correo electrónico y contraseña.</p>
+          <p className="login__subtitulo">Ingrese con su correo electrónico y contraseña. Los campos con (*) son obligatorios.</p>
 
           <CampoFormulario
             id="email"
