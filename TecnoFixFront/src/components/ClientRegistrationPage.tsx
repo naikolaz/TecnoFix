@@ -84,10 +84,10 @@ export default function ClientRegistrationPage() {
     setIsLoading(true);
     try {
       await api.post('/auth/registrar-cliente', {
-        nombreCompleto: formData.fullName.trim(),
+        fullName: formData.fullName.trim(),
         email: formData.email.trim(),
         rut: formData.rut.trim().toUpperCase(),
-        telefono: formData.phone.trim()
+        phoneNumber: formData.phone.trim()
       });
 
       setSuccessMessage(true);

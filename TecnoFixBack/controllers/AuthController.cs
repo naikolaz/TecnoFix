@@ -52,7 +52,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("registrar-cliente")]
-    public async Task<IActionResult> RegisterClient([FromBody] RegistroClienteDto dto)
+    public async Task<IActionResult> RegisterClient([FromBody] RegisterClientDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest(ModelState);
@@ -70,7 +70,7 @@ public class AuthController : ControllerBase
     
     [Authorize(Roles = "Administrador")]
     [HttpPost("registrar-tecnico")]
-    public async Task<IActionResult> RegisterTechnician([FromBody] RegistroTecnicoDto dto)
+    public async Task<IActionResult> RegisterTechnician([FromBody] RegisterTechnicianDto dto)
     {
         if (!ModelState.IsValid)
             return BadRequest(ModelState);

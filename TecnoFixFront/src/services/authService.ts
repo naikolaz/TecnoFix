@@ -20,9 +20,9 @@ export const login = async (credentials: LoginRequest): Promise<LoginResponse> =
 }
 
 export const registerTechnician = async (technicianData: { 
-  nombreCompleto: string; 
+  fullName: string; 
   email: string; 
-  especialidad: string 
+  specialization: string 
 }) => {
   try {
     const { data } = await api.post('/auth/registrar-tecnico', technicianData);

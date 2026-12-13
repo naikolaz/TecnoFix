@@ -66,7 +66,7 @@ Las validaciones de la ERS se aplican **siempre en el backend**, aunque también
 | Tipografía | `Segoe UI` (variables de `index.css`); no se definen otras fuentes en los componentes |
 | Mensajes de error | Texto `#f56558`. Bajo el campo cuando corresponden a un campo; en recuadro (fondo `#FDECEA`) cuando son del formulario o de la operación |
 | Mensajes de éxito | Recuadro verde: texto `#155724` sobre `#D4EDDA` (tono pendiente de confirmación por correo con el cliente) |
-| Confirmación «¿Está seguro?» | Siempre con `showConfirmationDialog` (`utils/dialogo.ts`), nunca con `confirm()` ni con un modal propio |
+| Confirmación «¿Está seguro?» | Siempre con `showConfirmationDialog` (`utils/dialogs.ts`), nunca con `confirm()` ni con un modal propio |
 | Botones | Clases `boton boton--primario`; el texto usa un verbo en infinitivo («Registrar técnico», «Aprobar presupuesto») |
 | Carga | El botón se deshabilita y cambia su texto mientras espera («Registrando…», «Aprobando…») |
 | Ayuda en línea (NF03) | Componente `Tooltip` |
@@ -75,8 +75,7 @@ Las validaciones de la ERS se aplican **siempre en el backend**, aunque también
 
 Partes del código que todavía no cumplen este estándar y se corregirán en los próximos PR:
 
-- DTO con nombres en español: `RegistroClienteDto`, `RegistroTecnicoDto` (propiedades `NombreCompleto`, `Telefono`, `Especialidad`).
 - Propiedades de `User` y `Role` que mezclan mayúsculas (`ID`, `RUT`, `CreateOnly`).
-- Las rutas visibles del frontend y los nombres de campos JSON del contrato con el backend se mantienen en español para no romper la experiencia de usuario ni la API.
+- Las rutas visibles del frontend, las rutas de la API (`registrar-cliente`, `registrar-tecnico`) y el campo `nombreCompleto` de la sesión se mantienen en español para no romper los enlaces ni la API.
 
-Los archivos y componentes del frontend ya fueron renombrados al inglés (`FormField`, `ErrorMessage`, `ProtectedRoute`, `ClientRegistrationPage`, `OrderRegistrationForm`, `DiagnosisOrderForm`, `HomePage`, etc.).
+Los archivos y componentes del frontend ya fueron renombrados al inglés (`FormField`, `ErrorMessage`, `ProtectedRoute`, `ClientRegistrationPage`, `OrderRegistrationForm`, `DiagnosisOrderForm`, `HomePage`, etc.), al igual que los DTO de registro (`RegisterClientDto` y `RegisterTechnicianDto`).
