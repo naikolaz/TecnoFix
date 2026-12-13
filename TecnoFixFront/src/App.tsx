@@ -1,13 +1,13 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
-import RutaProtegida from './components/RutaProtegida'
-import InicioPage from './pages/InicioPage'
+import ProtectedRoute from './components/ProtectedRoute'
+import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
-import RegistroCliente from './components/RegistroCliente';
-import RegistrarTecnicoPage from './pages/RegistrarTecnicoPage';
+import ClientRegistrationPage from './components/ClientRegistrationPage';
+import RegisterTechnicianPage from './pages/RegisterTechnicianPage';
 import MyOrdersPage from './pages/MyOrdersPage'
-import { RegistrarOrdenPage } from './pages/RegistrarOrderPage';
-import { DiagnosticoOrderPage } from './pages/DiagnosticoOrderPage';
+import { RegisterOrderPage } from './pages/RegisterOrderPage';
+import { DiagnosisOrderPage } from './pages/DiagnosisOrderPage';
 import UpdateOrderStatusPage from './pages/UpdateOrderStatusPage'
 import RegisterDeliveryPage from './pages/RegisterDeliveryPage'
 
@@ -16,40 +16,40 @@ function App() {
     <Routes>
       {/* Rutas Públicas */}
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/registro" element={<RegistroCliente />} />
+      <Route path="/registro" element={<ClientRegistrationPage />} />
 
       {/* Rutas Autenticadas (Cualquier usuario logueado) */}
-      <Route element={<RutaProtegida />}>
+      <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
-          <Route path="/inicio" element={<InicioPage />} />
+          <Route path="/inicio" element={<HomePage />} />
         </Route>
       </Route>
 
       {/* Rutas para Administrador y Técnico (Registro de Órdenes) */}
-      <Route element={<RutaProtegida rolesPermitidos={['Administrador', 'Técnico']} />}>
+      <Route element={<ProtectedRoute allowedRoles={['Administrador', 'Técnico']} />}>
         <Route element={<Layout />}>
-          <Route path="/ordenes/nueva" element={<RegistrarOrdenPage />} />
+          <Route path="/ordenes/nueva" element={<RegisterOrderPage />} />
           <Route path="/ordenes/entrega" element={<RegisterDeliveryPage />} />
         </Route>
       </Route>
 
       {/* Diagnóstico y presupuesto: exclusivo de Técnico */}
-      <Route element={<RutaProtegida rolesPermitidos={['Técnico']} />}>
+      <Route element={<ProtectedRoute allowedRoles={['Técnico']} />}>
         <Route element={<Layout />}>
-          <Route path="/ordenes/diagnostico" element={<DiagnosticoOrderPage />} />
+          <Route path="/ordenes/diagnostico" element={<DiagnosisOrderPage />} />
           <Route path="/ordenes/estado" element={<UpdateOrderStatusPage />} />
         </Route>
       </Route>
 
       {/* Rutas Exclusivas de Administrador */}
-      <Route element={<RutaProtegida rolesPermitidos={['Administrador']} />}>
+      <Route element={<ProtectedRoute allowedRoles={['Administrador']} />}>
         <Route element={<Layout />}>
-          <Route path="/tecnicos/registrar" element={<RegistrarTecnicoPage />} />
+          <Route path="/tecnicos/registrar" element={<RegisterTechnicianPage />} />
         </Route>
       </Route>
 
       {/* Rutas Exclusivas de Cliente */}
-      <Route element={<RutaProtegida rolesPermitidos={['Cliente']} />}>
+      <Route element={<ProtectedRoute allowedRoles={['Cliente']} />}>
         <Route element={<Layout />}>
           <Route path="/mis-ordenes" element={<MyOrdersPage />} />
         </Route>

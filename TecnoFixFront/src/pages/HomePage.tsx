@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
-import { MENU_BY_ROLE } from '../config/menuPorRol';
+import { MENU_BY_ROLE } from '../config/menuByRole';
 
-export default function InicioPage() {
+export default function HomePage() {
   const { user } = useAuth();
 
   const getRoleName = () => {

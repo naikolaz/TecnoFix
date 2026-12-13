@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import Tooltip from '../components/Tooltip'
-import { BUDGET_MESSAGES } from '../config/constantes'
+import OrderHistory from '../components/OrderHistory'
+import { BUDGET_MESSAGES } from '../config/constants'
 import type { ClientOrder } from '../interfaces/ClientOrder'
 import { approveBudget, getMyOrders, rejectBudget } from '../services/clientOrderService'
-import { showConfirmationDialog } from '../utils/dialogo'
-import { getErrorMessage } from '../utils/errores'
+import { showConfirmationDialog } from '../utils/dialogs'
+import { getErrorMessage } from '../utils/errors'
 import { formatCurrency, formatDateTime } from '../utils/format'
 import OrderStatusBadge from '../components/OrderStatusBadge'
 import './MyOrdersPage.css'
@@ -224,6 +225,11 @@ function MyOrdersPage() {
                   </dl>
                 </div>
               )}
+
+              <div className="order-detail__history">
+                <h3>Historial de la orden</h3>
+                <OrderHistory entries={selectedOrder.history} />
+              </div>
 
               {selectedOrder.canDecideBudget && (
                 <>

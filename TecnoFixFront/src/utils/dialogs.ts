@@ -2,34 +2,26 @@ import Swal from 'sweetalert2';
 
 interface ConfirmationOptions {
   title?: string;
-  titulo?: string;
   message?: string;
-  mensaje?: string;
   confirmButtonText?: string;
-  textoBotonConfirmar?: string;
   cancelButtonText?: string;
-  textoBotonCancelar?: string;
 }
 
 export const showConfirmationDialog = async ({
-  title,
-  titulo = '¿Confirmar Acción?',
+  title = '¿Confirmar acción?',
   message,
-  mensaje,
-  confirmButtonText,
-  textoBotonConfirmar = 'Sí, continuar',
-  cancelButtonText,
-  textoBotonCancelar = 'Cancelar'
+  confirmButtonText = 'Sí, continuar',
+  cancelButtonText = 'Cancelar'
 }: ConfirmationOptions): Promise<boolean> => {
   const result = await Swal.fire({
-    title: title ?? titulo,
-    text: message ?? mensaje,
+    title,
+    text: message,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#0056b3', // TecnoFix primary color
+    confirmButtonColor: '#0056b3',
     cancelButtonColor: '#6c757d',
-    confirmButtonText: confirmButtonText ?? textoBotonConfirmar,
-    cancelButtonText: cancelButtonText ?? textoBotonCancelar,
+    confirmButtonText,
+    cancelButtonText,
     reverseButtons: true,
     focusCancel: true
   });
@@ -54,8 +46,3 @@ export const showErrorDialog = (title: string, message?: string) => {
     confirmButtonColor: '#0056b3'
   });
 };
-
-// Aliases for compatibility
-export const mostrarConfirmacion = showConfirmationDialog;
-export const mostrarExito = showSuccessDialog;
-export const mostrarError = showErrorDialog;

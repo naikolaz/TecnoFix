@@ -1,5 +1,4 @@
 export type Role = 'Administrador' | 'Técnico' | 'Cliente'
-export type Rol = Role
 
 export interface LoginRequest {
   email: string
@@ -27,8 +26,6 @@ export interface UserSession {
   rol: Role
 }
 
-export type UsuarioSesion = UserSession
-
 export interface SavedSession {
   token: string
   expiration: string
@@ -36,5 +33,3 @@ export interface SavedSession {
   user: UserSession
   usuario: UserSession
 }
-
-export type SesionGuardada = SavedSession

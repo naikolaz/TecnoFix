@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
-import { SESSION_STORAGE_KEY } from '../config/constantes'
+import { SESSION_STORAGE_KEY } from '../config/constants'
 import type { LoginResponse, SavedSession, Role } from '../interfaces/auth'
 import { AuthContext } from './authContextBase'
 

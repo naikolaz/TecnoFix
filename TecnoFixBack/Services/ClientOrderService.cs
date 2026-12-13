@@ -97,8 +97,8 @@ public class ClientOrderService : IClientOrderService
     private static List<OrderLogDto> MapHistory(Order order)
     {
         return order.history
-            .OrderBy(l => l.date)
-            .ThenBy(l => l.id)
+            .OrderByDescending(l => l.date)
+            .ThenByDescending(l => l.id)
             .Select(l => new OrderLogDto
             {
                 Id = l.id,

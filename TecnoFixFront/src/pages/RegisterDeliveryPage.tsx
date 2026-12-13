@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import FormField from '../components/CampoFormulario'
-import ErrorMessage from '../components/MensajeError'
+import FormField from '../components/FormField'
+import ErrorMessage from '../components/ErrorMessage'
 import OrderAlert from '../components/OrderAlert'
 import OrderHistory from '../components/OrderHistory'
 import OrderStatusBadge from '../components/OrderStatusBadge'
@@ -11,11 +11,11 @@ import {
   OBSERVATIONS_MAX_LENGTH,
   PICKED_UP_BY_MAX_LENGTH,
   REJECTED_STATUS,
-} from '../config/constantes'
+} from '../config/constants'
 import type { OrderResponseDto } from '../interfaces/Order'
 import { getAllOrders, registerDelivery } from '../services/orderService'
-import { showConfirmationDialog } from '../utils/dialogo'
-import { getErrorMessage } from '../utils/errores'
+import { showConfirmationDialog } from '../utils/dialogs'
+import { getErrorMessage } from '../utils/errors'
 import { formatCurrency, formatDateTime } from '../utils/format'
 import './MyOrdersPage.css'
 import './UpdateOrderStatusPage.css'

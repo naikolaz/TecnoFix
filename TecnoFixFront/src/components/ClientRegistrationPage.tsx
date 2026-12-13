@@ -1,23 +1,23 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../config/api';
-import { getErrorMessage } from '../utils/errores';
-import { isValidRut, isValidRutFormat, RUT_FORMAT_MESSAGE, RUT_INVALID_MESSAGE } from '../utils/validaciones';
-import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogo';
+import { getErrorMessage } from '../utils/errors';
+import { isValidRut, isValidRutFormat, RUT_FORMAT_MESSAGE, RUT_INVALID_MESSAGE } from '../utils/validations';
+import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogs';
 
 interface ClientRegistrationForm {
-  nombreCompleto: string;
+  fullName: string;
   email: string;
   rut: string;
-  telefono: string;
+  phone: string;
 }
 
-export default function RegistroCliente() {
+export default function ClientRegistrationPage() {
   const [formData, setFormData] = useState<ClientRegistrationForm>({
-    nombreCompleto: '',
+    fullName: '',
     email: '',
     rut: '',
-    telefono: ''
+    phone: ''
   });
 
   const [fieldErrors, setFieldErrors] = useState<Partial<ClientRegistrationForm>>({});
@@ -34,8 +34,8 @@ export default function RegistroCliente() {
   const validateForm = (): boolean => {
     const errors: Partial<ClientRegistrationForm> = {};
 
-    if (!formData.nombreCompleto.trim()) {
-      errors.nombreCompleto = 'Debe completar el campo Nombre y apellidos';
+    if (!formData.fullName.trim()) {
+      errors.fullName = 'Debe completar el campo Nombre y apellidos';
     }
 
     if (!formData.email.trim()) {
@@ -54,12 +54,12 @@ export default function RegistroCliente() {
       errors.rut = RUT_INVALID_MESSAGE;
     }
 
-    const telefono = formData.telefono.trim();
+    const phone = formData.phone.trim();
 
-    if (!telefono) {
-      errors.telefono = 'Debe completar el campo Teléfono de contacto';
-    } else if (!/^\+569\d{8}$/.test(telefono)) {
-      errors.telefono = 'El teléfono debe tener el formato +569XXXXXXXX (ej.: +56912345678)';
+    if (!phone) {
+      errors.phone = 'Debe completar el campo Teléfono de contacto';
+    } else if (!/^\+569\d{8}$/.test(phone)) {
+      errors.phone = 'El teléfono debe tener el formato +569XXXXXXXX (ej.: +56912345678)';
     }
 
     setFieldErrors(errors);
@@ -84,17 +84,16 @@ export default function RegistroCliente() {
     setIsLoading(true);
     try {
       await api.post('/auth/registrar-cliente', {
-        ...formData,
-        nombreCompleto: formData.nombreCompleto.trim(),
+        nombreCompleto: formData.fullName.trim(),
         email: formData.email.trim(),
         rut: formData.rut.trim().toUpperCase(),
-        telefono: formData.telefono.trim()
+        telefono: formData.phone.trim()
       });
 
       setSuccessMessage(true);
       showSuccessDialog('¡Registro Exitoso!', 'El cliente ha sido registrado. La contraseña temporal fue enviada a su correo.');
       
-      setFormData({ nombreCompleto: '', email: '', rut: '', telefono: '' });
+      setFormData({ fullName: '', email: '', rut: '', phone: '' });
     } catch (e: any) {
       const message = getErrorMessage(e);
       setError(message);
@@ -140,7 +139,7 @@ export default function RegistroCliente() {
       <div style={styles.panelRight}>
         <div style={styles.card}>
           <h2 style={styles.cardTitle}>Registro de cliente</h2>
-          <p style={styles.cardSub}>Completa los datos para crear tu cuenta.</p>
+          <p style={styles.cardSub}>Complete los datos para crear su cuenta. Los campos con (*) son obligatorios.</p>
 
           {error && (
             <div style={{ ...styles.alert, ...styles.alertError }}>
@@ -155,20 +154,20 @@ export default function RegistroCliente() {
           )}
 
           <Field
-            label="Nombre completo"
-            id="nombreCompleto"
-            name="nombreCompleto"
+            label="Nombre completo *"
+            id="fullName"
+            name="fullName"
             type="text"
             placeholder="Juan Pérez González"
-            value={formData.nombreCompleto}
+            value={formData.fullName}
             onChange={handleChange}
-            error={fieldErrors.nombreCompleto}
+            error={fieldErrors.fullName}
             tooltip="Ingresa nombres y apellidos completos"
             maxLength={100}
           />
 
           <Field
-            label="Correo electrónico"
+            label="Correo electrónico *"
             id="email"
             name="email"
             type="email"
@@ -180,7 +179,7 @@ export default function RegistroCliente() {
           />
 
           <Field
-            label="RUT"
+            label="RUT *"
             id="rut"
             name="rut"
             type="text"
@@ -193,14 +192,14 @@ export default function RegistroCliente() {
           />
 
           <Field
-            label="Teléfono"
-            id="telefono"
-            name="telefono"
+            label="Teléfono *"
+            id="phone"
+            name="phone"
             type="text"
             placeholder="+56912345678"
-            value={formData.telefono}
+            value={formData.phone}
             onChange={handleChange}
-            error={fieldErrors.telefono}
+            error={fieldErrors.phone}
             tooltip="Formato +569XXXXXXXX (ej.: +56912345678)"
             maxLength={12}
           />

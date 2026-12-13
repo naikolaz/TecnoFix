@@ -4,7 +4,6 @@ import type { Role } from '../interfaces/auth'
 
 interface ProtectedRouteProps {
   allowedRoles?: Role[]
-  rolesPermitidos?: Role[]
 }
 
 const normalizeText = (text: string = '') =>
@@ -13,7 +12,7 @@ const normalizeText = (text: string = '') =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
 
-function ProtectedRoute({ allowedRoles, rolesPermitidos }: ProtectedRouteProps) {
+function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   const { isAuthenticated, user } = useAuth()
   const location = useLocation()
 
@@ -21,12 +20,10 @@ function ProtectedRoute({ allowedRoles, rolesPermitidos }: ProtectedRouteProps) 
     return <Navigate to="/login" replace state={{ desde: location.pathname }} />
   }
 
-  const effectiveRoles = allowedRoles ?? rolesPermitidos
-
-  if (effectiveRoles && effectiveRoles.length > 0) {
+  if (allowedRoles && allowedRoles.length > 0) {
     const userRoleNormalized = normalizeText(user.role)
 
-    const hasPermission = effectiveRoles.some(
+    const hasPermission = allowedRoles.some(
       (role) => normalizeText(role) === userRoleNormalized
     )
 

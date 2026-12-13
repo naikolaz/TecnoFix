@@ -3,8 +3,8 @@ import Select from 'react-select';
 import { useAuth } from '../context/useAuth';
 import { getOrdersForDiagnosis, startDiagnosis, saveDiagnosisAndBudget } from '../services/orderService';
 import type { CostPayload } from '../services/orderService';
-import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogo';
-import { getErrorMessage } from '../utils/errores';
+import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogs';
+import { getErrorMessage } from '../utils/errors';
 import { formatCurrency } from '../utils/format';
 
 interface OptionType {
@@ -32,7 +32,7 @@ const toCostPayload = (value: string): CostPayload => {
   return Number.isFinite(cost) ? cost : trimmed;
 };
 
-export default function DiagnosticoOrderForm() {
+export default function DiagnosisOrderForm() {
   const { isAuthenticated } = useAuth();
   
   const [ordersOptions, setOrdersOptions] = useState<OptionType[]>([]);
@@ -70,9 +70,22 @@ export default function DiagnosticoOrderForm() {
   const handleStartDiagnosis = async () => {
     if (!selectedOrder) return;
 
+    const changingStatus = selectedOrder.order.status === 'Recibida';
+
+    if (changingStatus) {
+      const isConfirmed = await showConfirmationDialog({
+        title: '¿Abrir orden para diagnóstico?',
+        message: 'Al abrir la orden, su estado cambiará a «En diagnóstico». ¿Desea continuar?',
+        confirmButtonText: 'Sí, abrir orden',
+        cancelButtonText: 'Cancelar'
+      });
+
+      if (!isConfirmed) return;
+    }
+
     try {
       setIsLoading(true);
-      if (selectedOrder.order.status === 'Recibida') {
+      if (changingStatus) {
         await startDiagnosis(selectedOrder.value);
       }
       setIsDiagnosing(true);
@@ -166,6 +179,9 @@ export default function DiagnosticoOrderForm() {
       <div style={{ padding: '32px 36px' }}>
         {/* Título en azul */}
         <h2 style={{ color: 'var(--color-primario, #064789)', margin: '0 0 8px 0', fontSize: '1.6rem' }}>Registrar Diagnóstico y Presupuesto</h2>
+        <p style={{ color: 'var(--color-texto-suave, #666)', marginBottom: '24px' }}>
+          Seleccione una orden y registre el diagnóstico técnico y su presupuesto. Los campos con (*) son obligatorios.
+        </p>
         
         {!isDiagnosing ? (
           <div style={{ marginBottom: '20px', marginTop: '16px' }}>

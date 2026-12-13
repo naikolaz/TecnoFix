@@ -1,29 +1,23 @@
 import type { InputHTMLAttributes, ReactNode } from 'react'
-import MensajeError from './MensajeError'
+import ErrorMessage from './ErrorMessage'
 import Tooltip from './Tooltip'
 
 export interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   id: string
   label?: string
-  etiqueta?: string
   helpText?: string
-  ayuda?: string
   error?: string
   action?: ReactNode
-  accion?: ReactNode
 }
 
-function FormField({ id, label, etiqueta, helpText, ayuda, error, action, accion, ...inputProps }: FormFieldProps) {
+function FormField({ id, label, helpText, error, action, ...inputProps }: FormFieldProps) {
   const errorId = `${id}-error`
-  const displayLabel = label ?? etiqueta ?? ''
-  const displayHelp = helpText ?? ayuda
-  const displayAction = action ?? accion
 
   return (
     <div className="campo">
       <div className="campo__encabezado">
-        <label htmlFor={id}>{displayLabel}</label>
-        {displayHelp && <Tooltip texto={displayHelp} />}
+        <label htmlFor={id}>{label ?? ''}</label>
+        {helpText && <Tooltip texto={helpText} />}
       </div>
       <div className={`campo__control ${error ? 'campo__control--error' : ''}`}>
         <input
@@ -32,9 +26,9 @@ function FormField({ id, label, etiqueta, helpText, ayuda, error, action, accion
           aria-describedby={error ? errorId : undefined}
           {...inputProps}
         />
-        {displayAction}
+        {action}
       </div>
-      <MensajeError mensaje={error} id={errorId} />
+      <ErrorMessage message={error} id={errorId} />
     </div>
   )
 }
