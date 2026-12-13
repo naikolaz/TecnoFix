@@ -5,14 +5,14 @@ Documento de apoyo para presentar la tercera iteración de TecnoFix y, especialm
 ## Archivo de la presentación
 
 ```text
-C:\Users\Naiky\Downloads\TecnoFix_Entrega3-Ver0.6.pptx
+C:\Users\Naiky\Downloads\TecnoFix_Entrega3-Ver0.7.pptx
 ```
 
-La versión `Ver0.6` incorpora las láminas actualizadas de ORD-005, las capturas de la aplicación, los casos de prueba, los resultados de las iteraciones 1 y 2 y los datos demo limpios.
+La versión `Ver0.7` incorpora las láminas actualizadas de ORD-005, las capturas de la aplicación, los casos de prueba, los resultados de las iteraciones 1 y 2, los datos demo limpios y la revisión ortográfica.
 
 ## Antes de presentar
 
-- [ ] Abrir la presentación `TecnoFix_Entrega3-Ver0.6.pptx`.
+- [ ] Abrir la presentación `TecnoFix_Entrega3-Ver0.7.pptx`.
 - [ ] Verificar que el backend y el frontend estén disponibles para la demo.
 - [ ] Tener una sesión de cliente con órdenes en distintos estados.
 - [ ] Verificar que una orden tenga bitácora con comentarios del técnico.

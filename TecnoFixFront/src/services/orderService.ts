@@ -3,6 +3,7 @@ import type {
   CreateOrderDto,
   OrderResponseDto,
   OrderStatusUpdateResult,
+  RegisterDeliveryDto,
   UpdateOrderStatusDto,
 } from '../interfaces/Order';
 
@@ -61,5 +62,11 @@ export const updateOrderStatus = async (
   dto: UpdateOrderStatusDto,
 ): Promise<OrderStatusUpdateResult> => {
   const { data } = await api.put<OrderStatusUpdateResult>(`/Order/${id}/status`, dto);
+  return data;
+};
+
+// Registra la entrega del equipo y devuelve la orden ya «Entregada»
+export const registerDelivery = async (id: number, dto: RegisterDeliveryDto): Promise<OrderResponseDto> => {
+  const { data } = await api.put<OrderResponseDto>(`/Order/${id}/delivery`, dto);
   return data;
 };

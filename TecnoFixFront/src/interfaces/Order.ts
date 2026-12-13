@@ -47,3 +47,8 @@ export interface OrderStatusUpdateResult {
   order: OrderResponseDto;
   emailSent: boolean;
 }
+
+export interface RegisterDeliveryDto {
+  pickedUpBy: string;
+  observations?: string;
+}

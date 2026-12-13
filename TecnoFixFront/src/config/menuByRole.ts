@@ -22,6 +22,12 @@ export const MENU_BY_ROLE: Record<Role, MenuItem[]> = {
       isAvailable: true,
     },
     {
+      title: 'Registrar entrega',
+      description: 'Registre la entrega de los equipos listos para retiro o con presupuesto rechazado.',
+      route: '/ordenes/entrega',
+      isAvailable: true,
+    },
+    {
       title: 'Tipos de equipo',
       description: 'Gestione el catálogo de tipos de equipo.',
       route: '/tipos-equipo',
@@ -51,6 +57,12 @@ export const MENU_BY_ROLE: Record<Role, MenuItem[]> = {
       title: 'Actualizar estado',
       description: 'Consulte las órdenes y registre el avance de las que están en reparación.',
       route: '/ordenes/estado',
+      isAvailable: true,
+    },
+    {
+      title: 'Registrar entrega',
+      description: 'Registre la entrega de los equipos listos para retiro o con presupuesto rechazado.',
+      route: '/ordenes/entrega',
       isAvailable: true,
     },
   ],

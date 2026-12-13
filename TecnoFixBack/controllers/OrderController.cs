@@ -136,6 +136,27 @@ public class OrderController : ControllerBase
         }
     }
 
+    [HttpPut("{id:int}/delivery")]
+    public async Task<IActionResult> RegisterDelivery(int id, [FromBody] RegisterDeliveryDto dto)
+    {
+        if (!TryGetUserId(out int userId))
+            return Unauthorized(new { message = "Token inválido o sin ID de usuario." });
+
+        try
+        {
+            var result = await _orderService.RegisterDeliveryAsync(id, dto, userId);
+            return Ok(result);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+        catch (BusinessRuleException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
     private bool TryGetUserId(out int userId)
     {
         var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? User.FindFirst("id")?.Value;
