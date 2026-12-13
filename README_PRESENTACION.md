@@ -5,14 +5,14 @@ Documento de apoyo para presentar la tercera iteración de TecnoFix y, especialm
 ## Archivo de la presentación
 
 ```text
-C:\Users\Naiky\Downloads\TecnoFix_Entrega3-Ver0.5.pptx
+C:\Users\Naiky\Downloads\TecnoFix_Entrega3-Ver0.6.pptx
 ```
 
-La versión `Ver0.5` incorpora las láminas actualizadas de ORD-005, las capturas de la aplicación, los casos de prueba y los resultados de las iteraciones 1 y 2.
+La versión `Ver0.6` incorpora las láminas actualizadas de ORD-005, las capturas de la aplicación, los casos de prueba, los resultados de las iteraciones 1 y 2 y los datos demo limpios.
 
 ## Antes de presentar
 
-- [ ] Abrir la presentación `TecnoFix_Entrega3-Ver0.5.pptx`.
+- [ ] Abrir la presentación `TecnoFix_Entrega3-Ver0.6.pptx`.
 - [ ] Verificar que el backend y el frontend estén disponibles para la demo.
 - [ ] Tener una sesión de cliente con órdenes en distintos estados.
 - [ ] Verificar que una orden tenga bitácora con comentarios del técnico.
@@ -24,6 +24,20 @@ La versión `Ver0.5` incorpora las láminas actualizadas de ORD-005, las captura
   - `TecnoFixFront/src/components/OrderHistory.tsx`
 - [ ] Tener preparado el plan B: capturas de la presentación si falla la conexión.
 - [ ] Confirmar la fecha y hora del despliegue si se va a mostrar la lámina 30.
+
+## Usuarios demo de la base limpia
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | `admin@tecnofix.com` | `12345678` |
+| Técnico | `diego.munoz@tecnofix.cl` | `Tecnico1234` |
+| Técnico | `valentina.rios@tecnofix.cl` | `Tecnico1234` |
+| Cliente | `maria.gonzalez@correo.cl` | `Cliente1234` |
+| Cliente | `javier.soto@correo.cl` | `Cliente1234` |
+| Cliente | `camila.rojas@correo.cl` | `Cliente1234` |
+
+La base quedó con 6 órdenes demo en estados `Recibida`, `En diagnóstico`, `Presupuestada`, `En reparación`, `Lista para retiro` y `Rechazada`.
+María tiene las órdenes 1 y 4; Javier las órdenes 2 y 5; Camila las órdenes 3 y 6.
 
 ## Estructura sugerida
 
