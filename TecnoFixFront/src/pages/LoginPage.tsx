@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import CampoFormulario from '../components/CampoFormulario'
+import FormField from '../components/FormField'
 import Logo from '../components/Logo'
-import MensajeError from '../components/MensajeError'
-import { LOGIN_MESSAGES } from '../config/constantes'
+import ErrorMessage from '../components/ErrorMessage'
+import { LOGIN_MESSAGES } from '../config/constants'
 import { useAuth } from '../context/useAuth'
 import { login } from '../services/authService'
-import { getErrorMessage } from '../utils/errores'
-import { isValidEmail, isEmpty } from '../utils/validaciones'
+import { getErrorMessage } from '../utils/errors'
+import { isValidEmail, isEmpty } from '../utils/validations'
 import './LoginPage.css'
 
 interface LoginFormErrors {
@@ -73,29 +73,29 @@ function LoginPage() {
           <h2>Iniciar sesión</h2>
           <p className="login__subtitulo">Ingrese con su correo electrónico y contraseña. Los campos con (*) son obligatorios.</p>
 
-          <CampoFormulario
+          <FormField
             id="email"
-            etiqueta="Correo electrónico *"
+            label="Correo electrónico *"
             type="email"
             autoComplete="email"
             placeholder="usuario@correo.cl"
-            ayuda="Use el correo con el que se registró en TecnoFix, por ejemplo usuario@correo.cl."
+            helpText="Use el correo con el que se registró en TecnoFix, por ejemplo usuario@correo.cl."
             value={email}
             error={errors.email}
             onChange={(e) => setEmail(e.target.value)}
           />
 
-          <CampoFormulario
+          <FormField
             id="password"
-            etiqueta="Contraseña *"
+            label="Contraseña *"
             type={showPassword ? 'text' : 'password'}
             autoComplete="current-password"
             placeholder="••••••••"
-            ayuda="Si es nuevo, use la contraseña temporal que recibió por correo al registrarse."
+            helpText="Si es nuevo, use la contraseña temporal que recibió por correo al registrarse."
             value={password}
             error={errors.password}
             onChange={(e) => setPassword(e.target.value)}
-            accion={
+            action={
               <button
                 type="button"
                 className="campo__boton-ver"
@@ -107,7 +107,7 @@ function LoginPage() {
             }
           />
 
-          <MensajeError mensaje={errors.general} />
+          <ErrorMessage message={errors.general} />
 
           <button type="submit" className="boton boton--primario boton--bloque" disabled={isLoading}>
             {isLoading ? 'Ingresando…' : 'Ingresar'}

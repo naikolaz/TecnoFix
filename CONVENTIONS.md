@@ -76,6 +76,7 @@ Las validaciones de la ERS se aplican **siempre en el backend**, aunque también
 Partes del código que todavía no cumplen este estándar y se corregirán en los próximos PR:
 
 - DTO con nombres en español: `RegistroClienteDto`, `RegistroTecnicoDto` (propiedades `NombreCompleto`, `Telefono`, `Especialidad`).
-- Archivos del frontend en español: `CampoFormulario`, `MensajeError`, `RutaProtegida`, `RegistroCliente`, `RegistroOrdenForm`, `DiagnosticoOrderForm`, `menuPorRol`, `constantes`, `dialogo`, `errores`, `validaciones`.
 - Propiedades de `User` y `Role` que mezclan mayúsculas (`ID`, `RUT`, `CreateOnly`).
-- Registrar técnico usa un modal propio en vez de `showConfirmationDialog`; registro de cliente, registrar orden y diagnóstico muestran el éxito en una ventana emergente en vez del recuadro verde.
+- Las rutas visibles del frontend y los nombres de campos JSON del contrato con el backend se mantienen en español para no romper la experiencia de usuario ni la API.
+
+Los archivos y componentes del frontend ya fueron renombrados al inglés (`FormField`, `ErrorMessage`, `ProtectedRoute`, `ClientRegistrationPage`, `OrderRegistrationForm`, `DiagnosisOrderForm`, `HomePage`, etc.).

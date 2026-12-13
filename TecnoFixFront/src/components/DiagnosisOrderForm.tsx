@@ -3,8 +3,8 @@ import Select from 'react-select';
 import { useAuth } from '../context/useAuth';
 import { getOrdersForDiagnosis, startDiagnosis, saveDiagnosisAndBudget } from '../services/orderService';
 import type { CostPayload } from '../services/orderService';
-import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogo';
-import { getErrorMessage } from '../utils/errores';
+import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogs';
+import { getErrorMessage } from '../utils/errors';
 import { formatCurrency } from '../utils/format';
 
 interface OptionType {
@@ -32,7 +32,7 @@ const toCostPayload = (value: string): CostPayload => {
   return Number.isFinite(cost) ? cost : trimmed;
 };
 
-export default function DiagnosticoOrderForm() {
+export default function DiagnosisOrderForm() {
   const { isAuthenticated } = useAuth();
   
   const [ordersOptions, setOrdersOptions] = useState<OptionType[]>([]);

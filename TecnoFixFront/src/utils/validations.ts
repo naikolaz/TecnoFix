@@ -29,9 +29,3 @@ export const isValidRut = (rut: string): boolean => {
 
   return inputDv === expectedDv
 }
-
-// Aliases
-export const esEmailValido = isValidEmail
-export const estaVacio = isEmpty
-export const esRutValido = isValidRut
-export const esFormatoRutValido = isValidRutFormat

@@ -266,7 +266,7 @@ cd TecnoFixBack
 dotnet list package --include-transitive --vulnerable
 ```
 
-Actualmente el repositorio no incluye un proyecto de pruebas automatizadas versionado. Las pruebas funcionales de la Iteración 3 se describen en `README_PRESENTACION.md`.
+Actualmente el repositorio no incluye un proyecto de pruebas automatizadas versionado. Las pruebas funcionales de las iteraciones 1 y 2 están documentadas en [`TEST_CASES.md`](TEST_CASES.md) (41/41 casos correctos) y el guion de la Iteración 3 en [`README_PRESENTACION.md`](README_PRESENTACION.md).
 
 ## Despliegue
 
@@ -315,4 +315,5 @@ Luego se ejecuta el build y se despliega el contenido de `dist`.
 ## Documentación relacionada
 
 - [`CONVENTIONS.md`](CONVENTIONS.md): estándar de programación y estilo visual del equipo.
+- [`TEST_CASES.md`](TEST_CASES.md): casos de prueba de las iteraciones 1 y 2.
 - [`README_PRESENTACION.md`](README_PRESENTACION.md): guía y guion para presentar la Iteración 3 y ORD-005.

@@ -1,5 +1,5 @@
 import { isAxiosError } from 'axios'
-import { LOGIN_MESSAGES } from '../config/constantes'
+import { LOGIN_MESSAGES } from '../config/constants'
 
 interface ErrorResponse {
   error?: string
@@ -18,5 +18,3 @@ export const getErrorMessage = (error: unknown): string => {
 
   return 'Ocurrió un error inesperado.'
 }
-
-export const obtenerMensajeError = getErrorMessage

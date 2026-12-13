@@ -5,14 +5,14 @@ Documento de apoyo para presentar la tercera iteración de TecnoFix y, especialm
 ## Archivo de la presentación
 
 ```text
-C:\Users\Naiky\Downloads\TecnoFix_Entrega3-Ver0.4.pptx
+C:\Users\Naiky\Downloads\TecnoFix_Entrega3-Ver0.5.pptx
 ```
 
-La versión `Ver0.4` incorpora las láminas actualizadas de ORD-005, las capturas de la aplicación y los casos de prueba.
+La versión `Ver0.5` incorpora las láminas actualizadas de ORD-005, las capturas de la aplicación, los casos de prueba y los resultados de las iteraciones 1 y 2.
 
 ## Antes de presentar
 
-- [ ] Abrir la presentación `TecnoFix_Entrega3-Ver0.4.pptx`.
+- [ ] Abrir la presentación `TecnoFix_Entrega3-Ver0.5.pptx`.
 - [ ] Verificar que el backend y el frontend estén disponibles para la demo.
 - [ ] Tener una sesión de cliente con órdenes en distintos estados.
 - [ ] Verificar que una orden tenga bitácora con comentarios del técnico.
@@ -125,6 +125,22 @@ Luego mostrar el código y los resultados de las pruebas.
 Resultado de la suite temporal de servicios: **20/20 pruebas correctas** (ORD-004 y ORD-005).
 
 > Las pruebas se ejecutaron sobre la capa de servicios con datos controlados. Antes de la entrega, repetir los casos 1 a 6 en el sistema desplegado.
+
+## Casos de prueba de las iteraciones 1 y 2
+
+Se ejecutaron 41 pruebas sobre las validaciones y servicios de los requerimientos anteriores:
+
+| Requerimiento | Casos | Resultado |
+|---|---:|---|
+| USU-001 — Iniciar sesión | 5 | Correcto |
+| USU-002 — Registrar cliente | 13 | Correcto |
+| USU-003 — Registrar técnico | 6 | Correcto |
+| ORD-001 — Registrar orden | 6 | Correcto |
+| ORD-002 — Registrar diagnóstico y presupuesto | 5 | Correcto |
+| ORD-003 — Aprobar o rechazar presupuesto | 6 | Correcto |
+| **Total** | **41** | **41/41** |
+
+El detalle está en [`TEST_CASES.md`](TEST_CASES.md). Las pruebas se ejecutaron sobre la capa de servicios; antes de la demo conviene repetir los flujos principales en el sistema desplegado.
 
 ## Preguntas probables
 

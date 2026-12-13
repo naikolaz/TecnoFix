@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { registerTechnician } from '../services/authService';
-import CampoFormulario from '../components/CampoFormulario';
-import MensajeError from '../components/MensajeError';
-import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogo';
+import FormField from '../components/FormField';
+import ErrorMessage from '../components/ErrorMessage';
+import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogs';
 
-export const RegistrarTecnicoPage = () => {
+export const RegisterTechnicianPage = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [specialty, setSpecialty] = useState('');
@@ -66,33 +66,33 @@ export const RegistrarTecnicoPage = () => {
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }} noValidate>
           
-          <CampoFormulario
+          <FormField
             id="nombre"
-            etiqueta="Nombre Completo *"
+            label="Nombre Completo *"
             type="text"
             placeholder="Ej: Ana López"
             value={fullName}
             error={errors.name}
             onChange={(e) => setFullName(e.target.value)}
           />
-          <CampoFormulario
+          <FormField
             id="email"
-            etiqueta="Correo Electrónico *"
+            label="Correo Electrónico *"
             type="email"
             placeholder="tecnico@tecnofix.cl"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <CampoFormulario
+          <FormField
             id="especialidad"
-            etiqueta="Especialidad *"
+            label="Especialidad *"
             type="text"
             placeholder="Ej: Reparación de placas base"
             value={specialty}
             onChange={(e) => setSpecialty(e.target.value)}
           />
 
-          <MensajeError mensaje={errors.general} />
+          <ErrorMessage message={errors.general} />
 
           <button 
             type="submit" 
@@ -113,4 +113,4 @@ export const RegistrarTecnicoPage = () => {
   );
 };
 
-export default RegistrarTecnicoPage;
+export default RegisterTechnicianPage;

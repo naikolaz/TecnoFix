@@ -1,6 +1,6 @@
 import api from '../config/api'
 import type { LoginRequest, LoginResponse } from '../interfaces/auth'
-import { getErrorMessage } from '../utils/errores'
+import { getErrorMessage } from '../utils/errors'
 
 export interface ClientOption {
   id: number
@@ -10,8 +10,6 @@ export interface ClientOption {
   rut?: string
   telephoneNumber?: string
 }
-
-export type ClienteOpcion = ClientOption
 
 export const login = async (credentials: LoginRequest): Promise<LoginResponse> => {
   const { data } = await api.post<LoginResponse>('/auth/login', {
@@ -38,8 +36,3 @@ export const getClients = async (): Promise<ClientOption[]> => {
   const { data } = await api.get<ClientOption[]>('/auth/clientes');
   return data;
 };
-
-// Aliases
-export const iniciarSesion = login;
-export const registrarTecnico = registerTechnician;
-export const obtenerClientes = getClients;

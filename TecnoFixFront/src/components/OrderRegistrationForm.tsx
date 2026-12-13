@@ -2,10 +2,10 @@
 import Select from 'react-select';
 import { useAuth } from '../context/useAuth';
 import { getClients } from '../services/authService';
-import { getBrands, getModelsByBrand } from '../services/BrandServices';
+import { getBrands, getModelsByBrand } from '../services/brandService';
 import { createOrder } from '../services/orderService';
-import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogo';
-import { getErrorMessage } from '../utils/errores';
+import { showConfirmationDialog, showSuccessDialog, showErrorDialog } from '../utils/dialogs';
+import { getErrorMessage } from '../utils/errors';
 
 interface OptionType {
   value: string | number;
@@ -28,7 +28,7 @@ interface OrderFormErrors {
   issueDescription?: string;
 }
 
-export default function RegistroOrdenForm() {
+export default function OrderRegistrationForm() {
   const { isAuthenticated } = useAuth();
 
   // Dropdown options

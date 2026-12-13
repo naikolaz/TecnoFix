@@ -1,6 +1,6 @@
 import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
-import { MENU_BY_ROLE } from '../config/menuPorRol';
+import { MENU_BY_ROLE } from '../config/menuByRole';
 import Logo from './Logo';
 
 export default function Layout() {

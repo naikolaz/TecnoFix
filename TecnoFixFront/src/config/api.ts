@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { SESSION_STORAGE_KEY } from './constantes'
+import { SESSION_STORAGE_KEY } from './constants'
 
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5199/api'
 
