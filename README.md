@@ -15,9 +15,31 @@ Proyecto del curso **Ingeniería de Software — DAIS 00518**, Universidad Cató
 | ORD-002 — Registrar diagnóstico y presupuesto | Implementado |
 | ORD-003 — Aprobar o rechazar presupuesto | Implementado |
 | ORD-004 — Actualizar estado de la orden | Implementado |
-| ORD-005 — Consultar seguimiento de la orden | Implementado e integrado en `main` |
-| ORD-006 — Registrar entrega del equipo | Pendiente |
+| ORD-005 — Consultar seguimiento de la orden | Implementado |
+| ORD-006 — Registrar entrega del equipo | Implementado |
 | USU-004, ADM-001 y ADM-002 | No asignados |
+
+## Aplicación desplegada
+
+| Parte | URL |
+|---|---|
+| Aplicación (frontend en Vercel) | https://techno-fix-ochre.vercel.app |
+| API REST (backend en Render) | https://tecnofix-n6p6.onrender.com |
+| Estado de la API | https://tecnofix-n6p6.onrender.com/health |
+
+El backend corre en el plan gratuito de Render: si estuvo inactivo, la primera petición puede tardar cerca de un minuto.
+
+### Usuarios de prueba
+
+| Rol | Nombre | Correo | Contraseña |
+|---|---|---|---|
+| Administrador | Administrador TecnoFix | `admin@tecnofix.com` | `12345678` |
+| Técnico | Diego Muñoz Soto | `diego.munoz@tecnofix.cl` | `Tecnico1234` |
+| Técnico | Valentina Ríos Castro | `valentina.rios@tecnofix.cl` | `Tecnico1234` |
+| Cliente | María González Rojas | `maria.gonzalez@correo.cl` | `Cliente1234` |
+| Cliente | Javier Soto Pérez | `javier.soto@correo.cl` | `Cliente1234` |
+| Cliente | Camila Rojas Díaz | `camila.rojas@correo.cl` | `Cliente1234` |
+| Cliente | Andrés Pérez Silva | `andres.perez@correo.cl` | `Cliente1234` |
 
 ## Funcionalidades principales
 
@@ -30,6 +52,7 @@ Proyecto del curso **Ingeniería de Software — DAIS 00518**, Universidad Cató
 - Actualización de estado por parte del técnico, con comentario obligatorio y bitácora.
 - Envío de correo con PDF de bitácora cuando la orden queda “Lista para retiro”.
 - Consulta de seguimiento del cliente: estado, equipo, falla, presupuesto e historial.
+- Registro de la entrega del equipo por el técnico o el administrador, con el nombre de quien retira; la orden pasa a «Entregada».
 
 ## Tecnologías
 
@@ -72,6 +95,7 @@ TecnoFix/
 ├── TecnoFixFront/
 │   ├── src/
 │   │   ├── components/
+│   │   ├── config/
 │   │   ├── pages/
 │   │   ├── services/
 │   │   ├── interfaces/
@@ -86,7 +110,7 @@ TecnoFix/
 ## Requisitos previos
 
 - .NET SDK 10
-- Node.js 20 o superior
+- Node.js 20.19 o superior
 - npm
 - Acceso a una base PostgreSQL/Neon
 - API key de SendGrid para el envío de correos
@@ -204,6 +228,7 @@ http://localhost:5173
 | PUT | `/api/Order/{id}/start-diagnosis` | Iniciar diagnóstico |
 | PUT | `/api/Order/{id}/diagnosis` | Guardar diagnóstico y presupuesto |
 | PUT | `/api/Order/{id}/status` | Actualizar estado con comentario |
+| PUT | `/api/Order/{id}/delivery` | Registrar entrega del equipo (Administrador/Técnico) |
 
 ### Cliente
 
@@ -293,10 +318,10 @@ El backend aplica las migraciones al iniciar y expone `/health` para el health c
 En Vercel se debe configurar:
 
 ```text
-VITE_API_URL=https://<backend-desplegado>/api
+VITE_API_URL=https://tecnofix-n6p6.onrender.com/api
 ```
 
-Luego se ejecuta el build y se despliega el contenido de `dist`.
+Cada merge a `main` se despliega solo: Vercel compila el frontend y Render construye la imagen del backend con el `Dockerfile`.
 
 ## Seguridad
 
