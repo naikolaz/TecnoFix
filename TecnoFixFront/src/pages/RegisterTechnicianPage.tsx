@@ -36,7 +36,7 @@ export const RegisterTechnicianPage = () => {
 
     setIsLoading(true);
     try {
-      await registerTechnician({ nombreCompleto: fullName, email, especialidad: specialty });
+      await registerTechnician({ fullName, email, specialization: specialty });
       showSuccessDialog('¡Técnico Registrado!', 'El técnico ha sido registrado. La contraseña temporal fue enviada a su correo.');
       setFullName('');
       setEmail('');

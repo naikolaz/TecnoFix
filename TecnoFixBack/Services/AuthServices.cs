@@ -17,12 +17,12 @@ public class AuthService : IAuthService
         _emailService = emailService;
     }
 
-    public async Task<string> RegisterClientAsync(RegistroClienteDto dto)
+    public async Task<string> RegisterClientAsync(RegisterClientDto dto)
     {
-        if (string.IsNullOrWhiteSpace(dto.NombreCompleto) || 
+        if (string.IsNullOrWhiteSpace(dto.FullName) || 
             string.IsNullOrWhiteSpace(dto.Email) || 
             string.IsNullOrWhiteSpace(dto.Rut) || 
-            string.IsNullOrWhiteSpace(dto.Telefono))
+            string.IsNullOrWhiteSpace(dto.PhoneNumber))
         {
             throw new Exception("Todos los campos son obligatorios.");
         }
@@ -56,10 +56,10 @@ public class AuthService : IAuthService
 
         var newClient = new User
         {
-            name = dto.NombreCompleto,
+            name = dto.FullName,
             email = dto.Email,
             RUT = dto.Rut,
-            telephoneNumber = dto.Telefono,
+            telephoneNumber = dto.PhoneNumber,
             password = hashedPassword, 
             idRole = 2 // Client Role
         };
@@ -116,9 +116,9 @@ public class AuthService : IAuthService
         return "Client registered successfully. Temporary password sent to email.";
     }
 
-    public async Task<string> RegisterTechnicianAsync(RegistroTecnicoDto dto)
+    public async Task<string> RegisterTechnicianAsync(RegisterTechnicianDto dto)
     {
-        if (string.IsNullOrWhiteSpace(dto.NombreCompleto) || 
+        if (string.IsNullOrWhiteSpace(dto.FullName) || 
             string.IsNullOrWhiteSpace(dto.Email))
         {
             throw new Exception("Nombre, correo y especialidad son obligatorios.");
@@ -139,9 +139,9 @@ public class AuthService : IAuthService
 
         var newTechnician = new User
         {
-            name = dto.NombreCompleto,
+            name = dto.FullName,
             email = dto.Email,
-            specialization = dto.Especialidad,
+            specialization = dto.Specialization,
             password = hashedPassword, 
             idRole = 3 // Technician Role
         };
