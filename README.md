@@ -64,7 +64,7 @@ El backend corre en el plan gratuito de Render: si estuvo inactivo, la primera p
 - Npgsql
 - JWT Bearer
 - BCrypt.Net-Next
-- SendGrid
+- SendGrid o Brevo (proveedor de correo configurable)
 - Migraciones automáticas al iniciar
 
 ### Frontend
@@ -113,7 +113,7 @@ TecnoFix/
 - Node.js 20.19 o superior
 - npm
 - Acceso a una base PostgreSQL/Neon
-- API key de SendGrid para el envío de correos
+- API key de SendGrid o Brevo para el envío de correos
 - `dotnet-ef` para administrar migraciones:
 
 ```bash
@@ -146,7 +146,15 @@ Ejemplo de estructura de `TecnoFixBack/appsettings.json`:
     "Audience": "TecnoFixFront",
     "ExpiracionMinutos": 120
   },
+  "Email": {
+    "Provider": "Brevo"
+  },
   "SendGrid": {
+    "ApiKey": "TU_API_KEY",
+    "FromEmail": "correo@dominio.cl",
+    "FromName": "Sistema TecnoFix"
+  },
+  "Brevo": {
     "ApiKey": "TU_API_KEY",
     "FromEmail": "correo@dominio.cl",
     "FromName": "Sistema TecnoFix"
@@ -154,13 +162,19 @@ Ejemplo de estructura de `TecnoFixBack/appsettings.json`:
 }
 ```
 
+El proveedor se elige con `Email:Provider`:
+
+- `SendGrid`: usa `SendGrid:ApiKey`, `SendGrid:FromEmail` y `SendGrid:FromName`.
+- `Brevo`: usa `Brevo:ApiKey`, `Brevo:FromEmail` y `Brevo:FromName`.
+
 También puedes usar User Secrets:
 
 ```bash
 cd TecnoFixBack
 dotnet user-secrets set "ConnectionStrings:NeonDB" "cadena-de-conexion"
 dotnet user-secrets set "Jwt:Key" "clave-segura"
-dotnet user-secrets set "SendGrid:ApiKey" "api-key"
+dotnet user-secrets set "Email:Provider" "Brevo"
+dotnet user-secrets set "Brevo:ApiKey" "api-key"
 ```
 
 Ejecutar el backend:
@@ -306,12 +320,39 @@ Jwt__Key=...
 Jwt__Issuer=TecnoFixBack
 Jwt__Audience=TecnoFixFront
 Jwt__ExpiracionMinutos=120
+Email__Provider=Brevo
+Brevo__ApiKey=...
+Brevo__FromEmail=...
+Brevo__FromName=Sistema TecnoFix
+```
+
+Si se usa SendGrid en lugar de Brevo:
+
+```text
+Email__Provider=SendGrid
 SendGrid__ApiKey=...
 SendGrid__FromEmail=...
 SendGrid__FromName=Sistema TecnoFix
 ```
 
 El backend aplica las migraciones al iniciar y expone `/health` para el health check.
+
+### Proveedor de correo
+
+El envío de correos se usa para:
+
+- Enviar la contraseña temporal al registrar un cliente o técnico.
+- Enviar la bitácora en PDF cuando una orden pasa a «Lista para retiro».
+
+Si se agota la cuota de SendGrid, se puede cambiar a Brevo sin modificar código:
+
+1. Crear una cuenta gratuita en [brevo.com](https://www.brevo.com) (plan gratuito: 300 correos al día).
+2. Verificar la dirección remitente en **Senders & IP**.
+3. Crear una API key en **SMTP & API → API Keys**.
+4. En Render, configurar `Email__Provider=Brevo`, `Brevo__ApiKey` y `Brevo__FromEmail` con la dirección verificada.
+5. Volver a desplegar el backend.
+
+Tanto el registro de usuarios como el envío de la bitácora adjunta funcionan igual con cualquiera de los dos proveedores.
 
 ### Frontend
 

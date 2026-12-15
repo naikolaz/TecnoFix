@@ -109,7 +109,7 @@ public class AuthService : IAuthService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[WARNING] SendGrid Email Error: {ex.Message}");
+            Console.WriteLine($"[WARNING] Email Error: {ex.Message}");
             return "Client registered in database, but there was an issue sending the email.";
         }
 
@@ -192,7 +192,7 @@ public class AuthService : IAuthService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[WARNING] SendGrid Email Error: {ex.Message}");
+            Console.WriteLine($"[WARNING] Email Error: {ex.Message}");
         }
 
         return "Technician registered successfully. Temporary password sent to email.";

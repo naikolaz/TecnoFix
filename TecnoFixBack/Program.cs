@@ -29,7 +29,15 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
-builder.Services.AddScoped<IEmailService, SendGridEmailService>();
+var emailProvider = builder.Configuration["Email:Provider"] ?? "SendGrid";
+if (emailProvider.Equals("Brevo", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddHttpClient<IEmailService, BrevoEmailService>();
+}
+else
+{
+    builder.Services.AddScoped<IEmailService, SendGridEmailService>();
+}
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IClientOrderService, ClientOrderService>();
 builder.Services.AddScoped<IOrderLogPdfService, OrderLogPdfService>();
